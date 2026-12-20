@@ -1,0 +1,58 @@
+[
+ {
+  "id": "01",
+  "name": "AI vs ML vs Deep Learning – what's the difference?",
+  "tamil": "AI, ML, Deep Learning – மூணும் ஒண்ணுன்னு நினைக்கிறீங்களா? இல்ல! 60 seconds-ல clear பண்றேன்.\nAI-ன்னா Artificial Intelligence. Machine-ஐ மனுஷன் மாதிரி யோசிக்க வைக்கிற பெரிய field. Chess விளையாடுற computer, Siri, Alexa – எல்லாமே AI தான்.\nML-ன்னா Machine Learning. AI-க்குள்ள ஒரு part. Rules நாம எழுத வேண்டாம் – data குடுத்தா machine தானே pattern கத்துக்கும். உங்க spam folder-க்கு mail போகுது இல்ல? அது ML.\nDeep Learning-ன்னா ML-க்குள்ள இன்னொரு part. நம்ம brain-ல இருக்கிற neurons மாதிரி neural networks use பண்ணும். ChatGPT, face unlock, self-driving car – எல்லாமே Deep Learning.\nSimple-ஆ சொல்லணும்னா: AI பெரிய circle, உள்ள ML, அதுக்குள்ள Deep Learning. Useful-ஆ இருந்தா follow பண்ணுங்க, அடுத்த video-ல neural network எப்படி work ஆகுதுன்னு பார்க்கலாம்!",
+  "title": "AI vs ML vs DL",
+  "yt": "AI vs ML vs Deep Learning 🤯 explained in 60 sec #shorts"
+ },
+ {
+  "id": "02",
+  "name": "How does ChatGPT talk?",
+  "tamil": "ChatGPT-க்கு உண்மையிலேயே அறிவு இருக்கா? Secret சொல்றேன்!\nChatGPT ஒரு LLM – Large Language Model. Internet-ல இருக்கிற billions of words படிச்சு train ஆகியிருக்கு.\nஅது பண்ற வேலை simple: அடுத்த word என்ன வரும்னு guess பண்ணும். \"நான் சாப்பிட...\" ன்னு சொன்னா, \"போறேன்\" ன்னு predict பண்ணும். இப்படி word by word தான் full answer-ஐ build பண்ணுது.\nஇதுக்கு Transformer ன்னு ஒரு architecture use பண்ணுது. அதுல attention ன்னு ஒரு trick – sentence-ல எந்த word முக்கியம்னு பார்த்து focus பண்ணும்.\nSo ChatGPT யோசிக்கல – ரொம்ப ரொம்ப smart-ஆ predict பண்ணுது! இதே மாதிரி AI secrets-க்கு follow பண்ணுங்க!",
+  "title": "How ChatGPT talks",
+  "yt": "How does ChatGPT talk? 🤖 Secret revealed #shorts"
+ },
+ {
+  "id": "03",
+  "name": "ML roadmap from zero",
+  "tamil": "ML கத்துக்கணும், ஆனா எங்க start பண்ணணும்னு தெரியலையா? இந்த 5 steps follow பண்ணுங்க!\nStep 1: Python – basics, loops, functions. ரெண்டு weeks போதும்.\nStep 2: Maths – linear algebra, probability, கொஞ்சம் statistics. பயப்பட வேண்டாம், basics போதும்.\nStep 3: Pandas, NumPy, Matplotlib – data handle பண்ண.\nStep 4: Scikit-learn-ல regression, classification models try பண்ணுங்க.\nStep 5: Kaggle-ல real projects பண்ணுங்க. Projects தான் உங்க resume!\nஎல்லாமே free-ஆ online-ல இருக்கு. Save பண்ணிக்கோங்க, follow பண்ணுங்க – daily ஒரு AI tip வரும்!",
+  "title": "Zero to ML Roadmap",
+  "yt": "Zero to ML Roadmap 🚀 5 steps #shorts"
+ },
+ {
+  "id": "04",
+  "name": "How does a neural network work?",
+  "tamil": "போன video-ல promise பண்ணேன் இல்ல? Neural network எப்படி work ஆகுதுன்னு 60 seconds-ல பார்க்கலாம்!\nNeural network-ன்னா layers of neurons. ஒவ்வொரு neuron-உம் ஒரு சின்ன calculator மாதிரி – number வாங்கி, கணக்கு போட்டு, அடுத்த layer-க்கு அனுப்பும்.\nExample: ஒரு photo-ல பூனையா, நாயான்னு கண்டுபிடிக்கணும். முதல் layer lines-ஐ பார்க்கும், அடுத்த layer காது, கண் மாதிரி shapes, கடைசி layer \"இது பூனை!\" ன்னு சொல்லும்.\nதப்பா சொன்னா? Backpropagation மூலமா தப்பு எவ்வளவுன்னு பார்த்து, weights-ஐ கொஞ்சம் கொஞ்சமா adjust பண்ணும். இப்படி லட்சக்கணக்கான தடவை practice பண்ணி smart ஆகும்.\nநாம school-ல maths practice பண்ணி கத்துக்கிட்டோம் இல்ல – அதே மாதிரி தான்! Follow பண்ணுங்க, அடுத்த video-ல prompt tips வருது!",
+  "title": "Neural Network 🧠",
+  "yt": "Neural Network in 60 sec 🧠 #shorts"
+ },
+ {
+  "id": "05",
+  "name": "3 tricks to get better answers from ChatGPT",
+  "tamil": "ChatGPT உங்களுக்கு மொக்கை answer தருதா? Prompt-ல தான் problem! இந்த 3 tricks try பண்ணுங்க.\nTrick 1 – Role குடுங்க: \"நீ ஒரு expert Python teacher\" ன்னு start பண்ணுங்க. Answer quality-யே மாறும்.\nTrick 2 – Clear-ஆ சொல்லுங்க: \"Explain ML\" ன்னு கேட்காதீங்க. \"பத்து வயசு பையனுக்கு அஞ்சு lines-ல ML explain பண்ணு\" ன்னு கேளுங்க.\nTrick 3 – Example குடுங்க: உங்களுக்கு என்ன format வேணும்னு ஒரு example காட்டுங்க. அதே மாதிரி தரும்.\nBonus: answer பிடிக்கலைன்னா, \"இன்னும் simple-ஆ சொல்லு\" ன்னு follow-up கேளுங்க. முதல் answer final இல்ல!\nSave பண்ணிக்கோங்க, friends-க்கு share பண்ணுங்க!",
+  "title": "ChatGPT Prompt Tricks",
+  "yt": "ChatGPT Prompt Tricks 🔥 Better answers #shorts"
+ },
+ {
+  "id": "06",
+  "name": "Will AI take our jobs?",
+  "tamil": "AI வந்து நம்ம எல்லாரோட job-உம் போயிடுமா? உண்மையை சொல்றேன்.\nRepeat ஆகுற வேலை – data entry, basic reports, simple coding – இதெல்லாம் AI fast-ஆ பண்ணிடும். அது உண்மை தான்.\nஆனா புது jobs-உம் வருது: AI engineer, prompt engineer, data analyst, AI trainer. பத்து வருஷத்துக்கு முன்னாடி இந்த jobs-ஏ இல்ல!\nமுக்கியமான point: AI உங்க job-ஐ எடுக்காது. AI use பண்ணத் தெரிஞ்ச இன்னொரு ஆள் தான் எடுப்பாரு.\nSo பயப்படாதீங்க – கத்துக்கோங்க. தினமும் 30 minutes AI tools try பண்ணுங்க. இந்த channel-ஐ follow பண்ணுங்க, நான் சொல்லித்தரேன்!",
+  "title": "Will AI take our jobs?",
+  "yt": "Will AI take our jobs? 😱 The truth #shorts"
+ },
+ {
+  "id": "07",
+  "name": "What is overfitting? (exam example)",
+  "tamil": "ML-ல ரொம்ப common mistake – Overfitting. ஒரு exam example-ல புரிய வைக்கிறேன்!\nஒரு student போன வருஷ question paper-ஐ மட்டும் மனப்பாடம் பண்ணான். அதே questions வந்தா நூறு marks. புது question வந்தா? Fail!\nML model-உம் இதே மாதிரி தான். Training data-வை முழுசா memorize பண்ணி, புது data-ல தப்பா predict பண்ணுது. இது தான் overfitting.\nஎப்படி fix பண்ணலாம்? நிறைய data குடுங்க, model-ஐ simple-ஆ வைங்க, validation data-ல test பண்ணுங்க, dropout மாதிரி techniques use பண்ணுங்க.\nMemorize பண்ணக் கூடாது – புரிஞ்சுக்கணும்! Students-க்கும், models-க்கும். Follow பண்ணுங்க!",
+  "title": "What is Overfitting?",
+  "yt": "Overfitting = the by-heart student 📚 #shorts"
+ },
+ {
+  "id": "08",
+  "name": "How does AI create images?",
+  "tamil": "\"Beach-ல dance ஆடுற யானை\" ன்னு type பண்ணா AI photo தருது. எப்படி? Magic இல்ல, science!\nஇதை diffusion model ன்னு சொல்லுவாங்க. Training-ல, நல்ல photos-ல கொஞ்சம் கொஞ்சமா noise – TV static மாதிரி – add பண்ணுவாங்க, முழுசா கலைஞ்சு போற வரைக்கும்.\nஅப்புறம் AI-க்கு reverse-ஆ கத்துக்குடுப்பாங்க: noise-ல இருந்து கொஞ்சம் கொஞ்சமா clean பண்ணி photo-வை திரும்ப கொண்டு வரணும்.\nநீங்க prompt குடுக்கும் போது, AI random noise-ல இருந்து start பண்ணி, உங்க words-க்கு match ஆகுற மாதிரி step by step clean பண்ணி photo create பண்ணும்.\nபளிங்குக் கல்லுல இருந்து சிலை செதுக்குற மாதிரி! Mind blown-ன்னா follow பண்ணுங்க!",
+  "title": "How AI makes images",
+  "yt": "How does AI create images? 🎨 #shorts"
+ }
+]

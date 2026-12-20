@@ -1,0 +1,7 @@
+{
+  "outputDirectory": "public",
+  "functions": {
+    "api/voice.py": { "maxDuration": 60 },
+    "api/avatar.py": { "maxDuration": 300 }
+  }
+}

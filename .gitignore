@@ -1,0 +1,7 @@
+__pycache__/
+.vercel/
+outputs/
+colab/SadTalker/
+*.mp4
+*.wav
+*.mp3

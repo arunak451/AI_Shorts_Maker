@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Shorts Maker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1117;--card:#181b24;--line:#2a2f3d;--txt:#e9ecf2;--mut:#9aa3b5;--acc:#7c5cff;--ok:#2fbf71;--bad:#ff5d5d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 "Noto Sans Tamil",system-ui,sans-serif}
+header{padding:22px 24px 8px;max-width:1150px;margin:auto}h1{margin:0;font-size:26px}header p{margin:4px 0 0;color:var(--mut)}
+main{display:grid;grid-template-columns:1fr 380px;gap:20px;max-width:1150px;margin:auto;padding:16px 24px 40px}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.card h2{font-size:15px;margin:0 0 12px;color:#c8bfff}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 5px}
+input[type=text],textarea,select{width:100%;background:#10131a;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit}
+textarea{min-height:190px;resize:vertical}
+.row{display:flex;gap:12px;align-items:end}.row>*{flex:1}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:16px;text-align:center;cursor:pointer;color:var(--mut);display:flex;gap:14px;align-items:center;justify-content:center;min-height:120px}
+.drop img{max-height:110px;border-radius:10px}.drop:hover{border-color:var(--acc)}
+.mode{display:flex;gap:8px}.mode label{flex:1;margin:0;border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;color:var(--txt)}
+.mode input{margin-right:6px}.mode small{display:block;color:var(--mut)}
+.chk{display:flex;gap:18px;margin-top:12px}.chk label{margin:0;color:var(--txt)}
+button{font:inherit;border:0;border-radius:10px;padding:12px 16px;cursor:pointer;font-weight:700}
+.btns{display:flex;gap:10px;margin-top:16px}.btns button{flex:1}
+.sec{background:#262b38;color:var(--txt)}.pri{background:var(--acc);color:#fff}button:disabled{opacity:.5;cursor:wait}
+#status{min-height:22px;font-size:14px}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.bar{height:6px;background:#262b38;border-radius:4px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.phone{aspect-ratio:9/16;background:#000;border-radius:18px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#555}
+.phone video{width:100%;height:100%}
+audio{width:100%;margin-top:8px}a.dl{display:block;text-align:center;margin-top:10px;background:var(--ok);color:#fff;padding:12px;border-radius:10px;text-decoration:none;font-weight:700}
+.hint{font-size:12px;color:var(--mut)}
+</style>
+</head>
+<body>
+<header><h1>🎬 AI Shorts Maker</h1><p>Your face + a Tamil script → a 60-second AI/ML YouTube Short</p></header>
+<main>
+<section>
+  <div class="card"><h2>1️⃣ Your face photo</h2>
+    <div class="drop" id="drop"><span id="dropTxt">📷 Click to upload a photo<br><small>Front facing, good light, plain background</small></span><img id="prev" hidden alt=""></div>
+    <input type="file" id="photo" accept="image/*" hidden>
+  </div>
+  <div class="card"><h2>2️⃣ Script</h2>
+    <label for="pick">Pick a ready script (optional)</label>
+    <select id="pick"><option value="">— Select —</option></select>
+    <label for="script">Tamil script (Tamil letters give the best voice)</label>
+    <textarea id="script" placeholder="AI, ML, Deep Learning – மூணும் ஒண்ணுன்னு நினைக்கிறீங்களா?..."></textarea>
+    <div class="row">
+      <div><label for="title">Screen title</label><input type="text" id="title" maxlength="32" placeholder="AI vs ML vs DL"></div>
+      <div><label for="voice">Voice</label><select id="voice"><option value="ta-IN-ValluvarNeural">Male (Valluvar)</option><option value="ta-IN-PallaviNeural">Female (Pallavi)</option></select></div>
+      <div><label for="rate">Speed <span id="rateV">+8%</span></label><input type="range" id="rate" min="-20" max="30" value="8" style="width:100%"></div>
+    </div>
+  </div>
+  <div class="card"><h2>3️⃣ Video type</h2>
+    <div class="mode">
+      <label><input type="radio" name="mode" value="avatar" id="mAvatar">🗣️ Talking avatar<small>Your face talks (Hugging Face GPU, ~1-2 min)</small></label>
+      <label><input type="radio" name="mode" value="photo" checked>🖼️ Photo mode<small>Photo + voice + captions (fast, 30 sec)</small></label>
+    </div>
+    <div id="hfBox" hidden><label for="hf">Hugging Face token (optional, not needed if HF_TOKEN is set on Vercel)</label><input type="text" id="hf" placeholder="hf_..."></div>
+    <div class="chk"><label><input type="checkbox" id="cap" checked> Captions</label></div>
+    <div class="btns"><button class="sec" id="bVoice">🎙️ Voice test</button><button class="pri" id="bGo">🚀 Generate Short</button></div>
+  </div>
+</section>
+<aside>
+  <div class="card"><h2>Output</h2>
+    <div id="status" class="hint">Upload a photo, pick a script, then click Generate.</div>
+    <div class="bar"><i id="bar"></i></div>
+    <audio id="aud" controls hidden></audio>
+    <div class="phone" id="phone">9:16 preview</div>
+    <a class="dl" id="dl" hidden download>⬇️ Download Short</a>
+    <p class="hint">When uploading, mention "AI avatar" in the YouTube description.</p>
+  </div>
+</aside>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

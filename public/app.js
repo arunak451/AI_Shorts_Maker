@@ -1,0 +1,72 @@
+import { composeShort } from './composer.js';
+import { makeAvatar, AVATAR_READY } from './avatar.js';
+const $ = id => document.getElementById(id);
+let photoFile = null, scripts = [], lastVoice = null;
+
+const status = (msg, cls = '') => { $('status').textContent = msg; $('status').className = cls; };
+const progress = p => $('bar').style.width = `${Math.round(p * 100)}%`;
+
+// photo
+$('drop').onclick = () => $('photo').click();
+$('photo').onchange = e => { photoFile = e.target.files[0]; if (!photoFile) return;
+  $('prev').src = URL.createObjectURL(photoFile); $('prev').hidden = false; $('dropTxt').innerHTML = '✅ Photo ready<br><small>Click to change</small>'; };
+
+// scripts
+fetch('scripts.json').then(r => r.json()).then(list => { scripts = list;
+  list.forEach((s, i) => $('pick').add(new Option(`${s.id}. ${s.name}`, i))); });
+$('pick').onchange = e => { const s = scripts[e.target.value]; if (!s) return; $('script').value = s.tamil; $('title').value = s.title; lastVoice = null; };
+$('script').oninput = () => lastVoice = null;
+$('rate').oninput = e => { $('rateV').textContent = `${e.target.value >= 0 ? '+' : ''}${e.target.value}%`; lastVoice = null; };
+$('voice').onchange = () => lastVoice = null;
+
+// mode
+$('hf').value = localStorage.getItem('hf') || '';
+$('hf').onchange = e => localStorage.setItem('hf', e.target.value.trim());
+document.querySelectorAll('input[name=mode]').forEach(r => r.onchange = () => $('hfBox').hidden = !$('mAvatar').checked);
+if (!AVATAR_READY) { $('mAvatar').disabled = true; $('mAvatar').parentElement.title = 'Avatar service is not ready yet'; }
+
+async function getVoice() {
+  if (lastVoice) return lastVoice;
+  const text = $('script').value.trim();
+  if (!text) throw new Error('Script is empty. Paste a Tamil script.');
+  const r = await fetch('/api/voice', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ text, voice: $('voice').value, rate: +$('rate').value }) });
+  const d = await r.json().catch(() => ({ error: `Server error ${r.status}` }));
+  if (!r.ok || d.error) throw new Error(d.error || `Server error ${r.status}`);
+  const blob = await (await fetch(`data:audio/mpeg;base64,${d.audio}`)).blob();
+  lastVoice = { blob, url: URL.createObjectURL(blob), subs: d.subs };
+  return lastVoice;
+}
+
+const busy = b => { $('bVoice').disabled = $('bGo').disabled = b; };
+
+$('bVoice').onclick = async () => {
+  busy(true); status('🎙️ Creating voice...'); progress(0.3);
+  try { const v = await getVoice(); $('aud').src = v.url; $('aud').hidden = false; $('aud').play();
+    status('✅ Voice ready. Listen, then click Generate if you like it.', 'ok'); progress(1);
+  } catch (e) { status(`❌ ${e.message}`, 'bad'); progress(0); }
+  busy(false);
+};
+
+$('bGo').onclick = async () => {
+  if (!photoFile) return status('❌ Please upload your face photo', 'bad');
+  busy(true); $('dl').hidden = true; progress(0.05);
+  try {
+    status('🎙️ Creating voice...');
+    const v = await getVoice(); $('aud').src = v.url; $('aud').hidden = false; progress(0.15);
+    let source;
+    if ($('mAvatar').checked) {
+      source = await makeAvatar(photoFile, v.blob, $('hf').value.trim(), msg => status(msg));
+    } else {
+      source = new Image(); source.src = URL.createObjectURL(photoFile); await source.decode();
+    }
+    status('🎬 Rendering Short... (takes about as long as the video, keep this tab open)');
+    const { blob, ext } = await composeShort({ source, audioUrl: v.url, title: $('title').value.trim(),
+      subs: v.subs, captions: $('cap').checked, onProgress: p => progress(0.2 + p * 0.8) });
+    const url = URL.createObjectURL(blob);
+    $('phone').innerHTML = ''; const pv = document.createElement('video'); pv.src = url; pv.controls = true; $('phone').append(pv);
+    Object.assign($('dl'), { href: url, download: `short_${Date.now()}.${ext}`, hidden: false });
+    status(`✅ Short ready! (${ext.toUpperCase()}) Download it and upload to YouTube 🚀`, 'ok'); progress(1);
+  } catch (e) { console.error(e); status(`❌ ${e.message}`, 'bad'); progress(0); }
+  busy(false);
+};
