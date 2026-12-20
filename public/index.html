@@ -49,9 +49,19 @@ audio{width:100%;margin-top:8px}a.dl{display:block;text-align:center;margin-top:
     <textarea id="script" placeholder="AI, ML, Deep Learning – மூணும் ஒண்ணுன்னு நினைக்கிறீங்களா?..."></textarea>
     <div class="row">
       <div><label for="title">Screen title</label><input type="text" id="title" maxlength="32" placeholder="AI vs ML vs DL"></div>
-      <div><label for="voice">Voice</label><select id="voice"><option value="ta-IN-ValluvarNeural">Male (Valluvar)</option><option value="ta-IN-PallaviNeural">Female (Pallavi)</option></select></div>
+      <div><label for="voice">Voice</label><select id="voice">
+        <optgroup label="Fish Audio (more natural)">
+          <option value="fish:b9507e490edc46b1a59fa170c6ed888a">Deep Tamil male</option>
+          <option value="fish:c9cbdcd106524e16850e52b1bd3e89ad">Tamil male</option>
+          <option value="fish:custom">My cloned voice (ID below)</option>
+        </optgroup>
+        <optgroup label="Microsoft (free backup)">
+          <option value="ta-IN-ValluvarNeural">Male (Valluvar)</option>
+          <option value="ta-IN-PallaviNeural">Female (Pallavi)</option>
+        </optgroup></select></div>
       <div><label for="rate">Speed <span id="rateV">+8%</span></label><input type="range" id="rate" min="-20" max="30" value="8" style="width:100%"></div>
     </div>
+    <div id="fishBox" hidden><label for="fishId">Your Fish Audio voice ID (from fish.audio → your voice model; 32 characters)</label><input type="text" id="fishId" placeholder="e.g. b9507e490edc46b1a59fa170c6ed888a"></div>
   </div>
   <div class="card"><h2>3️⃣ Video type</h2>
     <div class="mode">

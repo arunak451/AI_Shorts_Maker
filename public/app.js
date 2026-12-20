@@ -1,5 +1,6 @@
 import { composeShort } from './composer.js';
 import { makeAvatar, AVATAR_READY } from './avatar.js';
+import { estimateSubs } from './captions.js';
 const $ = id => document.getElementById(id);
 let photoFile = null, scripts = [], lastVoice = null;
 
@@ -30,7 +31,14 @@ fetch('scripts.json').then(r => r.json()).then(list => { scripts = list;
 $('pick').onchange = e => { const s = scripts[e.target.value]; if (!s) return; $('script').value = s.tamil; $('title').value = s.title; lastVoice = null; };
 $('script').oninput = () => lastVoice = null;
 $('rate').oninput = e => { $('rateV').textContent = `${e.target.value >= 0 ? '+' : ''}${e.target.value}%`; lastVoice = null; };
-$('voice').onchange = () => lastVoice = null;
+// voice choice + cloned Fish voice ID are remembered in this browser
+const voiceId = () => $('voice').value === 'fish:custom' ? `fish:${$('fishId').value.trim().toLowerCase()}` : $('voice').value;
+$('voice').value = localStorage.getItem('voice') || $('voice').value;
+$('fishId').value = localStorage.getItem('fishId') || '';
+const syncFish = () => { $('fishBox').hidden = $('voice').value !== 'fish:custom'; };
+syncFish();
+$('voice').onchange = () => { lastVoice = null; localStorage.setItem('voice', $('voice').value); syncFish(); };
+$('fishId').oninput = () => { lastVoice = null; localStorage.setItem('fishId', $('fishId').value.trim()); };
 
 // mode
 $('hf').value = localStorage.getItem('hf') || '';
@@ -43,11 +51,12 @@ async function getVoice() {
   const text = $('script').value.trim();
   if (!text) throw new Error('Script is empty. Paste a Tamil script.');
   const r = await fetch('/api/voice', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ text, voice: $('voice').value, rate: +$('rate').value }) });
+    body: JSON.stringify({ text, voice: voiceId(), rate: +$('rate').value }) });
   const d = await r.json().catch(() => ({ error: `Server error ${r.status}` }));
   if (!r.ok || d.error) throw new Error(d.error || `Server error ${r.status}`);
   const blob = await (await fetch(`data:audio/mpeg;base64,${d.audio}`)).blob();
-  lastVoice = { blob, url: URL.createObjectURL(blob), subs: d.subs };
+  const subs = d.subs || await estimateSubs(blob, text);
+  lastVoice = { blob, url: URL.createObjectURL(blob), subs };
   return lastVoice;
 }
 

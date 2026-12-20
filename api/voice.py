@@ -1,9 +1,33 @@
-"""POST /api/voice  {text, voice, rate}  ->  {audio: base64 mp3, subs: [{start, end, text}]}"""
-import asyncio, base64, json
+"""POST /api/voice  {text, voice, rate}  ->  {audio: base64 mp3, subs: [{start, end, text}] | null}
+
+voice: an edge-tts voice name, or "fish:<reference_id>" for a Fish Audio voice (needs FISH_API_KEY).
+Fish Audio returns no word timings, so subs is null and the browser estimates caption timing."""
+import asyncio, base64, json, os, re, urllib.request, urllib.error
 from http.server import BaseHTTPRequestHandler
 import edge_tts
 
 VOICES = {"ta-IN-ValluvarNeural", "ta-IN-PallaviNeural"}
+FISH_MODEL = os.environ.get("FISH_MODEL", "s2.1-pro-free")
+
+
+def fish_tts(text, reference_id, rate_pct):
+    key = os.environ.get("FISH_API_KEY", "").strip()
+    if not key:
+        raise ValueError("Fish Audio is not set up: add FISH_API_KEY in Vercel environment variables")
+    body = json.dumps({"text": text, "reference_id": reference_id, "format": "mp3", "normalize": True,
+                       "prosody": {"speed": round(1 + rate_pct / 100, 2)}}).encode()
+    req = urllib.request.Request("https://api.fish.audio/v1/tts", data=body, method="POST", headers={
+        "Authorization": f"Bearer {key}", "Content-Type": "application/json", "model": FISH_MODEL})
+    try:
+        with urllib.request.urlopen(req, timeout=55) as r:
+            return r.read()
+    except urllib.error.HTTPError as e:
+        detail = e.read().decode("utf-8", "replace")[:300]
+        if e.code == 402:
+            raise ValueError("Fish Audio: not enough API credit for this model. Use FISH_MODEL=s2.1-pro-free or add credit.")
+        if e.code == 429:
+            raise ValueError("Fish Audio: rate limit reached, wait a minute and try again.")
+        raise ValueError(f"Fish Audio error {e.code}: {detail}")
 
 
 async def synth(text, voice, rate):
@@ -45,14 +69,22 @@ class handler(BaseHTTPRequestHandler):
             n = int(self.headers.get("Content-Length", 0))
             req = json.loads(self.rfile.read(n) or b"{}")
             text = (req.get("text") or "").strip()[:3000]
-            voice = req.get("voice") if req.get("voice") in VOICES else "ta-IN-ValluvarNeural"
-            rate = int(req.get("rate", 8))
-            rate = f"{max(-50, min(50, rate)):+d}%"
+            voice = req.get("voice") or ""
+            rate_pct = max(-50, min(50, int(req.get("rate", 8))))
             if not text:
                 return self._send(400, {"error": "Script is empty"})
-            audio, subs = asyncio.run(synth(text, voice, rate))
+            if voice.startswith("fish:"):
+                ref = voice[5:]
+                if not re.fullmatch(r"[0-9a-f]{32}", ref):
+                    return self._send(400, {"error": "Fish Audio voice ID must be 32 letters/numbers (0-9, a-f)"})
+                audio, subs = fish_tts(text, ref, rate_pct), None
+            else:
+                voice = voice if voice in VOICES else "ta-IN-ValluvarNeural"
+                audio, subs = asyncio.run(synth(text, voice, f"{rate_pct:+d}%"))
             if not audio:
                 return self._send(502, {"error": "Could not create the voice, please try again"})
             self._send(200, {"audio": base64.b64encode(audio).decode(), "subs": subs})
+        except ValueError as e:
+            self._send(400, {"error": str(e)})
         except Exception as e:
             self._send(500, {"error": f"Voice error: {e}"})

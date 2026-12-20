@@ -4,7 +4,8 @@ Turn your face photo and a Tamil script into a 60-second AI/ML YouTube Short. Ru
 
 | Step | Where it runs | Cost |
 |---|---|---|
-| Tamil voice + caption timing | `/api/voice` (Vercel, edge-tts) | Free |
+| Tamil voice | `/api/voice` → **Fish Audio** (natural voices, your cloned voice) or Microsoft edge-tts (backup) | Free (`s2.1-pro-free`) |
+| Caption timing | edge-tts word timings; for Fish Audio, estimated in the browser from pauses in the voice | Free |
 | Talking avatar (your face speaks) | `/api/avatar` → Hugging Face **LeapTalk** Space (ZeroGPU) | Free (HF daily GPU quota) |
 | 9:16 video with title + captions | In the browser, frame by frame with WebCodecs (exact lip sync) | Free |
 
@@ -13,7 +14,9 @@ A 60-second Short uses about 30 seconds of Hugging Face GPU time.
 ## Deploy on Vercel
 1. Vercel → **Add New → Project** → import this repo. Framework preset: **Other**. Leave build settings empty.
 2. Under **Environment Variables**, add `HF_TOKEN` = your Hugging Face token (huggingface.co/settings/tokens, a *Read* token).
-3. Click **Deploy** and open `https://<project>.vercel.app`.
+3. For Fish Audio voices, add `FISH_API_KEY` = your Fish Audio API key (fish.audio → Developers → API keys).
+   Optional: `FISH_MODEL` (default `s2.1-pro-free`; paid models such as `s2-pro` need API credit).
+4. Click **Deploy** and open `https://<project>.vercel.app`.
 
 > ⚠️ With `HF_TOKEN` set, everyone who uses your site spends your Hugging Face GPU quota. Keep the link private.
 
@@ -25,9 +28,17 @@ A 60-second Short uses about 30 seconds of Hugging Face GPU time.
 
 Write the voice script in Tamil letters; romanised Tamil is pronounced badly by the voice.
 
+### Use your own voice
+1. On fish.audio, create a voice model from a 1–2 minute clear recording of your own voice speaking Tamil.
+2. Copy its 32-character model ID.
+3. In the app pick **Voice → My cloned voice** and paste the ID. It is remembered in your browser.
+
+Only clone your own voice, or a voice you have permission to use.
+
 ## Project layout
 - `public/` – UI (`index.html`, `app.js`, `composer.js`, `avatar.js`, `scripts.json`); `public/vendor/` – bundled mp4-muxer and mp4box.js (MIT / BSD licenses included)
-- `api/voice.py` – Tamil text-to-speech with word timings
+- `api/voice.py` – Tamil text-to-speech (Fish Audio or edge-tts)
+- `public/captions.js` – caption timing for voices without word timings
 - `api/avatar.py` – talking avatar through the Hugging Face LeapTalk Space
 - `scripts/` – 8 ready scripts (English meaning + Tamil voiceover text)
 
