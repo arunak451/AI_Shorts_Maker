@@ -47,3 +47,20 @@ Only clone your own voice, or a voice you have permission to use.
 - Hugging Face free GPU quota is limited per day. When it runs out, use Photo mode or try again later.
 - The avatar Space is a public community Space; if it goes down, avatar mode stops working until it is back.
 - Mention "AI avatar" in your YouTube description (YouTube asks creators to disclose synthetic content).
+
+## YouTube: title, description, thumbnail, direct upload
+
+Each day comes with a YouTube title, a description (with the channel link, hashtags and an AI-avatar note) and a 9:16 thumbnail you can download. The thumbnail uses the channel photo, or another photo you pick for thumbnails (remembered in the browser).
+
+Direct upload needs a Google OAuth client ID (a YouTube API key cannot upload):
+
+1. Open console.cloud.google.com and create a project.
+2. APIs & Services → Library → **YouTube Data API v3** → Enable.
+3. Google Auth Platform (OAuth consent screen) → External → fill in the app name and your email. Under **Audience**, add your own Google account as a **test user**.
+4. **Clients** → Create client → **Web application** → Authorized JavaScript origins: your production URL, e.g. `https://your-app.vercel.app`.
+5. Copy the client ID into Vercel as `GOOGLE_CLIENT_ID` and redeploy.
+
+Notes:
+- Google keeps videos uploaded by apps it has not reviewed as **Private**. After uploading, switch the video to Public in YouTube Studio (or apply for the YouTube API audit).
+- Setting a custom thumbnail needs a verified channel (YouTube Studio → phone verification). If it fails, the video is still uploaded; add the thumbnail in Studio.
+- The default API quota allows about 6 uploads a day.

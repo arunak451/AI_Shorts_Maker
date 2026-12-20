@@ -1,8 +1,10 @@
 import { composeShort } from './composer.js';
 import { makeAvatar, AVATAR_READY } from './avatar.js';
 import { estimateSubs } from './captions.js';
+import { makeThumb } from './thumb.js';
+import { initYouTube, uploadShort } from './youtube.js';
 const $ = id => document.getElementById(id);
-let photoFile = null, scripts = [], lastVoice = null;
+let photoFile = null, scripts = [], lastVoice = null, lastShort = null, ytOn = false;
 
 const status = (msg, cls = '') => { $('status').textContent = msg; $('status').className = cls; };
 const progress = p => $('bar').style.width = `${Math.round(p * 100)}%`;
@@ -17,7 +19,7 @@ const showPhoto = (file, kind) => { photoFile = file; $('prev').src = URL.create
     custom: hasDefault ? '✅ Custom photo (this video only)<br><small>Click to change</small>'
       : '✅ Photo ready (saved for next time)<br><small>Click to change</small>' }[kind];
   $('forget').textContent = hasDefault ? 'Back to channel photo' : 'Forget saved photo';
-  $('forget').hidden = kind === 'channel'; };
+  $('forget').hidden = kind === 'channel'; refreshThumb(); };
 async function savePhoto(file, max = 1024) {
   const img = await createImageBitmap(file), s = Math.min(1, max / Math.max(img.width, img.height));
   const c = Object.assign(document.createElement('canvas'), { width: Math.round(img.width * s), height: Math.round(img.height * s) });
@@ -54,8 +56,10 @@ fetch('scripts.json').then(r => r.json()).then(list => {
   const done = doneDays(), next = list.findIndex(s => !done.has(s.id));
   if (next >= 0 && !$('script').value.trim()) { $('pick').value = next; $('pick').onchange({ target: $('pick') }); }
 });
-$('pick').onchange = e => { const s = scripts[e.target.value]; picked = s || null; $('ytBox').hidden = true;
-  if (!s) return; $('script').value = s.tamil; $('title').value = s.title; lastVoice = null; };
+$('pick').onchange = e => { const s = scripts[e.target.value]; picked = s || null;
+  if (s) { $('script').value = s.tamil; $('title').value = s.title; lastVoice = null; }
+  $('ytTitle').value = s ? s.yt : ''; $('ytDesc').value = s ? s.desc : '';
+  lastShort = null; syncUpload(); refreshThumb(); };
 $('script').oninput = () => lastVoice = null;
 $('rate').oninput = e => { $('rateV').textContent = `${e.target.value >= 0 ? '+' : ''}${e.target.value}%`; lastVoice = null; };
 // voice choice + cloned Fish voice ID are remembered in this browser
@@ -119,11 +123,67 @@ $('bGo').onclick = async () => {
     if (picked) {
       $('dl').download = `day${picked.id.padStart(3, '0')}_short.${ext}`;
       const done = doneDays(); done.add(picked.id); localStorage.setItem(DONE_KEY, JSON.stringify([...done])); fillPicker();
-      $('ytTitle').value = picked.yt; $('ytBox').hidden = false;
     }
+    if (!$('ytTitle').value.trim()) $('ytTitle').value = `${$('title').value.trim()} #shorts`;
+    lastShort = { blob, ext }; syncUpload();
     status(`✅ Short ready! (${ext.toUpperCase()}) Download it and upload to YouTube 🚀`, 'ok'); progress(1);
   } catch (e) { console.error(e); status(`❌ ${e.message}`, 'bad'); progress(0); }
   busy(false);
 };
 
-$('copyYt').onclick = () => { navigator.clipboard.writeText($('ytTitle').value); $('copyYt').textContent = '✅ Copied'; setTimeout(() => $('copyYt').textContent = 'Copy', 1500); };
+// copy buttons: <button data-copy="inputId">
+document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => {
+  navigator.clipboard.writeText($(b.dataset.copy).value); b.textContent = '✅ Copied'; setTimeout(() => b.textContent = 'Copy', 1500); });
+
+// thumbnail: channel photo by default, or a separate thumbnail photo remembered in this browser
+const THUMB_KEY = 'thumbPhoto';
+let thumbBlob = null, thumbJob = 0;
+const thumbPhoto = async () => { const d = localStorage.getItem(THUMB_KEY); return d ? (await fetch(d)).blob() : photoFile; };
+async function refreshThumb() {
+  const job = ++thumbJob, day = picked ? picked.id : '', title = picked ? picked.title : $('title').value.trim();
+  const photo = await thumbPhoto();
+  if (!title || !photo) { $('thumbImg').hidden = true; $('thumbDl').hidden = true; thumbBlob = null; return; }
+  const b = await makeThumb({ photo, day: day || '?', title });
+  if (job !== thumbJob) return;
+  thumbBlob = b; const url = URL.createObjectURL(b);
+  $('thumbImg').src = url; $('thumbImg').hidden = false;
+  Object.assign($('thumbDl'), { href: url, download: `day${String(day).padStart(3, '0')}_thumbnail.jpg`, hidden: false });
+  $('thumbReset').hidden = !localStorage.getItem(THUMB_KEY);
+}
+$('title').onchange = () => { if (!picked) refreshThumb(); };
+$('thumbPick').onclick = e => { e.preventDefault(); $('thumbFile').click(); };
+$('thumbFile').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const img = await createImageBitmap(f), k = Math.min(1, 1600 / Math.max(img.width, img.height));
+  const c = Object.assign(document.createElement('canvas'), { width: Math.round(img.width * k), height: Math.round(img.height * k) });
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  try { localStorage.setItem(THUMB_KEY, c.toDataURL('image/jpeg', 0.88)); } catch { status('❌ Photo too big to remember, try a smaller one', 'bad'); }
+  e.target.value = ''; refreshThumb(); };
+$('thumbReset').onclick = e => { e.preventDefault(); localStorage.removeItem(THUMB_KEY); refreshThumb(); };
+
+// YouTube upload (needs GOOGLE_CLIENT_ID on Vercel)
+function syncUpload() {
+  $('bUpload').disabled = !(ytOn && lastShort);
+  $('ytHint').textContent = !ytOn ? 'Direct upload is off: add GOOGLE_CLIENT_ID in Vercel (see README). You can still download and upload by hand.'
+    : lastShort ? 'Uploads from new apps stay Private until Google reviews the app: open YouTube Studio and switch the video to Public.'
+    : 'Generate a Short first, then upload it here.';
+}
+initYouTube().then(on => { ytOn = on; syncUpload(); });
+$('ytPrivacy').value = localStorage.getItem('ytPrivacy') || 'public';
+$('ytPrivacy').onchange = e => localStorage.setItem('ytPrivacy', e.target.value);
+$('bUpload').onclick = async () => {
+  if (!lastShort) return;
+  const title = $('ytTitle').value.trim();
+  if (!title) return status('❌ YouTube title is empty', 'bad');
+  $('bUpload').disabled = true; busy(true); progress(0);
+  try {
+    const r = await uploadShort({ video: lastShort.blob, thumb: thumbBlob, title, description: $('ytDesc').value,
+      tags: ['AI', 'Machine Learning', 'Tamil', 'AI in Tamil', '100 Days of AI', ...(picked ? [picked.title] : [])],
+      privacy: $('ytPrivacy').value, onStatus: m => status(m), onProgress: p => progress(p) });
+    progress(1);
+    const note = r.privacy && r.privacy !== $('ytPrivacy').value ? ` It is ${r.privacy} for now: switch it to ${$('ytPrivacy').value} in YouTube Studio.` : '';
+    status(`✅ Uploaded! ${r.url}.${note}${r.thumbError ? ` Thumbnail not set (${r.thumbError}); verify your channel or add it in Studio.` : ''}`, 'ok');
+    $('ytLink').href = r.url; $('ytLink').hidden = false;
+  } catch (e) { console.error(e); status(`❌ ${e.message}`, 'bad'); progress(0); }
+  busy(false); syncUpload();
+};

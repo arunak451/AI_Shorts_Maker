@@ -24,6 +24,9 @@ textarea{min-height:190px;resize:vertical}
 .chk{display:flex;gap:18px;margin-top:12px}.chk label{margin:0;color:var(--txt)}
 button{font:inherit;border:0;border-radius:10px;padding:12px 16px;cursor:pointer;font-weight:700}
 .btns{display:flex;gap:10px;margin-top:16px}.btns button{flex:1}
+.cp{display:flex;gap:8px}.cp>input{flex:1}.cp.end{justify-content:flex-end;margin-top:6px}
+.thumb{display:flex;gap:12px;align-items:center}.thumb img{width:120px;border-radius:8px;border:1px solid var(--line)}.thumb a{display:block;margin:6px 0}
+.dl.sm{padding:8px 12px;font-size:13px}.wide{width:100%;margin-top:14px}
 .sec{background:#262b38;color:var(--txt)}.pri{background:var(--acc);color:#fff}button:disabled{opacity:.5;cursor:wait}
 #status{min-height:22px;font-size:14px}.ok{color:var(--ok)}.bad{color:var(--bad)}
 .bar{height:6px;background:#262b38;border-radius:4px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
@@ -34,7 +37,7 @@ audio{width:100%;margin-top:8px}a.dl{display:block;text-align:center;margin-top:
 </style>
 </head>
 <body>
-<header><h1>🎬 AI Shorts Maker</h1><p>Your face + a Tamil script → a 60-second AI/ML YouTube Short</p></header>
+<header><h1>🎬 AI Shorts Maker</h1><p>Your face + a Tamil script → a 60-second AI/ML YouTube Short · <a href="https://www.youtube.com/channel/UCo1KPrjb2q77NFdaFUS86zA" target="_blank" rel="noopener">▶️ My channel</a></p></header>
 <main>
 <section>
   <div class="card"><h2>1️⃣ Your face photo</h2>
@@ -80,8 +83,24 @@ audio{width:100%;margin-top:8px}a.dl{display:block;text-align:center;margin-top:
     <audio id="aud" controls hidden></audio>
     <div class="phone" id="phone">9:16 preview</div>
     <a class="dl" id="dl" hidden download>⬇️ Download Short</a>
-    <div id="ytBox" hidden><label for="ytTitle">YouTube title</label><div style="display:flex;gap:8px"><input type="text" id="ytTitle" readonly style="flex:1"><button type="button" id="copyYt" class="sec">Copy</button></div></div>
-    <p class="hint">When uploading, mention "AI avatar" in the YouTube description.</p>
+  </div>
+  <div class="card"><h2>📺 YouTube</h2>
+    <label for="ytTitle">Title</label>
+    <div class="cp"><input type="text" id="ytTitle" maxlength="100"><button type="button" class="sec" data-copy="ytTitle">Copy</button></div>
+    <label for="ytDesc">Description</label>
+    <textarea id="ytDesc" rows="7" maxlength="5000"></textarea>
+    <div class="cp end"><button type="button" class="sec" data-copy="ytDesc">Copy</button></div>
+    <label>Thumbnail (9:16)</label>
+    <div class="thumb"><img id="thumbImg" hidden alt="Thumbnail preview">
+      <div><a class="dl sm" id="thumbDl" hidden download>⬇️ Download thumbnail</a>
+        <a href="#" id="thumbPick" class="hint">Use a different photo for thumbnails</a>
+        <a href="#" id="thumbReset" class="hint" hidden>Use the channel photo</a></div></div>
+    <input type="file" id="thumbFile" accept="image/*" hidden>
+    <label for="ytPrivacy">Visibility</label>
+    <select id="ytPrivacy"><option value="public">Public</option><option value="unlisted">Unlisted</option><option value="private">Private</option></select>
+    <button class="pri wide" id="bUpload" disabled>📤 Upload to YouTube</button>
+    <p class="hint" id="ytHint"></p>
+    <a id="ytLink" class="hint" target="_blank" rel="noopener" hidden>▶️ Open the uploaded Short</a>
   </div>
 </aside>
 </main>
