@@ -1,19 +1,21 @@
 // 9:16 Short composer: renders the video in the browser with canvas + MediaRecorder (no ffmpeg needed)
 // source: an <img> (photo mode) or [{url, start}] avatar clips. The voice audio is the master clock.
-export async function composeShort({ source, audioUrl, title, subs, captions = true, onProgress }) {
+export async function composeShort({ source, audioUrl, title, subs, captions = true, onProgress, onStatus = () => {}, audioContext }) {
   const W = 1080, H = 1920, FPS = 30;
   await document.fonts.load('700 64px "Noto Sans Tamil"');
   const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext('2d');
 
-  const audio = new Audio(audioUrl);
-  await new Promise((ok, err) => { if (audio.readyState >= 1) ok(); audio.onloadedmetadata = ok;
-    audio.onerror = () => err(new Error('Could not load the voice')); });
+  await waitVisible(onStatus);
+  const audio = new Audio(audioUrl); audio.preload = 'auto';
+  await withTimeout(new Promise((ok, err) => { if (audio.readyState >= 1) ok(); audio.onloadedmetadata = ok;
+    audio.onerror = () => err(new Error('Could not load the voice')); }), 15000, 'Voice did not load');
   const dur = audio.duration;
 
   const clips = Array.isArray(source) ? await Promise.all(source.map(async c => {
-    const v = document.createElement('video'); v.src = c.url; v.muted = true; v.playsInline = true; v.preload = 'auto';
-    await new Promise((ok, err) => { v.onloadeddata = ok; v.onerror = () => err(new Error('Could not load the avatar video')); });
+    const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = c.url; v.load();
+    await withTimeout(new Promise((ok, err) => { if (v.readyState >= 2) ok(); v.onloadeddata = ok; v.oncanplay = ok;
+      v.onerror = () => err(new Error('Could not load the avatar video')); }), 20000, 'Avatar video did not load');
     return { v, start: c.start };
   })) : null;
   let active = null;
@@ -24,7 +26,8 @@ export async function composeShort({ source, audioUrl, title, subs, captions = t
     return c.v;
   };
 
-  const ac = new AudioContext();
+  const ac = audioContext || new AudioContext();
+  if (ac.state !== 'running') await ac.resume().catch(() => {});
   const dest = ac.createMediaStreamDestination();
   ac.createMediaElementSource(audio).connect(dest);
   const stream = new MediaStream([...canvas.captureStream(FPS).getVideoTracks(), ...dest.stream.getAudioTracks()]);
@@ -69,7 +72,21 @@ export async function composeShort({ source, audioUrl, title, subs, captions = t
   return new Promise((resolve, reject) => {
     let raf;
     const loop = () => { draw(); raf = requestAnimationFrame(loop); };
-    rec.onstop = () => { cancelAnimationFrame(raf); ac.close(); clips?.forEach(c => c.v.pause());
+    let lastT = -1, stuckSince = Date.now();
+    const watchdog = setInterval(() => {
+      if (document.hidden) { stuckSince = Date.now(); return; } // paused while hidden, not stuck
+      if (audio.currentTime !== lastT) { lastT = audio.currentTime; stuckSince = Date.now(); return; }
+      ac.resume().catch(() => {}); audio.play().catch(() => {});
+      if (Date.now() - stuckSince > 15000) { clearInterval(watchdog); try { rec.stop(); } catch {}
+        reject(new Error('Rendering got stuck (browser paused the audio). Click Generate again and keep this tab open.')); }
+    }, 1000);
+    const onVis = () => { if (document.hidden) { audio.pause(); clips?.forEach(c => c.v.pause()); rec.state === 'recording' && rec.pause();
+        onStatus('⏸️ Paused: come back to this tab to continue rendering'); }
+      else { rec.state === 'paused' && rec.resume(); audio.play().catch(() => {}); active?.v.play().catch(() => {});
+        onStatus('🎬 Rendering Short... (keep this tab open)'); } };
+    document.addEventListener('visibilitychange', onVis);
+    rec.onstop = () => { clearInterval(watchdog); document.removeEventListener('visibilitychange', onVis);
+      cancelAnimationFrame(raf); if (!audioContext) ac.close(); clips?.forEach(c => c.v.pause());
       resolve({ blob: new Blob(chunks, { type: mime.split(';')[0] }), ext: mime.includes('mp4') ? 'mp4' : 'webm' }); };
     audio.onended = () => setTimeout(() => rec.state !== 'inactive' && rec.stop(), 300);
     draw(); rec.start(500); loop();
@@ -84,4 +101,14 @@ function wrap(c, text, max) {
   for (const w of text.split(/\s+/)) { const t = cur ? cur + ' ' + w : w;
     if (c.measureText(t).width > max && cur) { lines.push(cur); cur = w; } else cur = t; }
   if (cur) lines.push(cur); return lines.slice(0, 3);
+}
+
+function withTimeout(p, ms, msg) {
+  return Promise.race([p, new Promise((_, err) => setTimeout(() => err(new Error(`${msg}. Click Generate again.`)), ms))]);
+}
+function waitVisible(onStatus) {
+  if (!document.hidden) return Promise.resolve();
+  onStatus('⏸️ Come back to this tab to start rendering');
+  return new Promise(ok => document.addEventListener('visibilitychange', function f() {
+    if (!document.hidden) { document.removeEventListener('visibilitychange', f); ok(); } }));
 }

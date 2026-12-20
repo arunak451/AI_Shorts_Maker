@@ -51,6 +51,8 @@ $('bVoice').onclick = async () => {
 $('bGo').onclick = async () => {
   if (!photoFile) return status('❌ Please upload your face photo', 'bad');
   busy(true); $('dl').hidden = true; progress(0.05);
+  // Create the AudioContext inside the click so Chrome lets it play after the long avatar wait.
+  const audioContext = new AudioContext(); audioContext.resume().catch(() => {});
   try {
     status('🎙️ Creating voice...');
     const v = await getVoice(); $('aud').src = v.url; $('aud').hidden = false; progress(0.15);
@@ -62,11 +64,13 @@ $('bGo').onclick = async () => {
     }
     status('🎬 Rendering Short... (takes about as long as the video, keep this tab open)');
     const { blob, ext } = await composeShort({ source, audioUrl: v.url, title: $('title').value.trim(),
-      subs: v.subs, captions: $('cap').checked, onProgress: p => progress(0.2 + p * 0.8) });
+      subs: v.subs, captions: $('cap').checked, onProgress: p => progress(0.2 + p * 0.8),
+      onStatus: msg => status(msg), audioContext });
     const url = URL.createObjectURL(blob);
     $('phone').innerHTML = ''; const pv = document.createElement('video'); pv.src = url; pv.controls = true; $('phone').append(pv);
     Object.assign($('dl'), { href: url, download: `short_${Date.now()}.${ext}`, hidden: false });
     status(`✅ Short ready! (${ext.toUpperCase()}) Download it and upload to YouTube 🚀`, 'ok'); progress(1);
   } catch (e) { console.error(e); status(`❌ ${e.message}`, 'bad'); progress(0); }
+  audioContext.close().catch(() => {});
   busy(false);
 };
