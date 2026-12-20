@@ -21,7 +21,7 @@ A 60-second Short uses about 30 seconds of Hugging Face GPU time.
 > ⚠️ With `HF_TOKEN` set, everyone who uses your site spends your Hugging Face GPU quota. Keep the link private.
 
 ## Usage
-1. Upload a face photo (front facing, good light, plain background).
+1. Add your channel photo as `public/face.jpg` (a square close-up works best); it then loads automatically for every video. Without it, the last photo you upload is remembered in your browser.
 2. Pick a day from "100 Days of AI & ML" (days you finished get a ✅) or paste your own Tamil script.
 3. Choose **🗣️ Talking avatar** (or the faster **🖼️ Photo mode**) and click **🚀 Generate Short**.
 4. Download the video and upload it to YouTube Shorts.

@@ -7,23 +7,35 @@ let photoFile = null, scripts = [], lastVoice = null;
 const status = (msg, cls = '') => { $('status').textContent = msg; $('status').className = cls; };
 const progress = p => $('bar').style.width = `${Math.round(p * 100)}%`;
 
-// photo – remembered in this browser (localStorage), never uploaded anywhere except for generation
-const PHOTO_KEY = 'facePhoto';
-const showPhoto = (file, saved) => { photoFile = file; $('prev').src = URL.createObjectURL(file); $('prev').hidden = false;
-  $('dropTxt').innerHTML = saved ? '✅ Your saved photo<br><small>Click to change</small>' : '✅ Photo ready (saved for next time)<br><small>Click to change</small>';
-  $('forget').hidden = false; };
+// photo – the channel's fixed face is public/face.jpg (add it to the repo).
+// Until that file exists, the last uploaded photo is remembered in this browser.
+const DEFAULT_PHOTO = 'face.jpg', PHOTO_KEY = 'facePhoto';
+let hasDefault = false;
+const showPhoto = (file, kind) => { photoFile = file; $('prev').src = URL.createObjectURL(file); $('prev').hidden = false;
+  $('dropTxt').innerHTML = { channel: '✅ Channel photo<br><small>Click to use a different one for this video</small>',
+    saved: '✅ Your saved photo<br><small>Click to change</small>',
+    custom: hasDefault ? '✅ Custom photo (this video only)<br><small>Click to change</small>'
+      : '✅ Photo ready (saved for next time)<br><small>Click to change</small>' }[kind];
+  $('forget').textContent = hasDefault ? 'Back to channel photo' : 'Forget saved photo';
+  $('forget').hidden = kind === 'channel'; };
 async function savePhoto(file, max = 1024) {
   const img = await createImageBitmap(file), s = Math.min(1, max / Math.max(img.width, img.height));
   const c = Object.assign(document.createElement('canvas'), { width: Math.round(img.width * s), height: Math.round(img.height * s) });
   c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
   try { localStorage.setItem(PHOTO_KEY, c.toDataURL('image/jpeg', 0.9)); } catch { /* storage full: just don't remember */ }
 }
+const asFile = b => new File([b], 'face.jpg', { type: 'image/jpeg' });
+async function loadPhoto() {
+  const r = await fetch(DEFAULT_PHOTO).catch(() => null);
+  if (r && r.ok && (r.headers.get('content-type') || '').startsWith('image/')) { hasDefault = true; return showPhoto(asFile(await r.blob()), 'channel'); }
+  const saved = localStorage.getItem(PHOTO_KEY);
+  if (saved) return showPhoto(asFile(await (await fetch(saved)).blob()), 'saved');
+  photoFile = null; $('prev').hidden = true; $('forget').hidden = true; $('dropTxt').innerHTML = '📷 Click to upload a photo';
+}
 $('drop').onclick = () => $('photo').click();
-$('photo').onchange = async e => { const f = e.target.files[0]; if (!f) return; showPhoto(f, false); await savePhoto(f); };
-$('forget').onclick = e => { e.preventDefault(); localStorage.removeItem(PHOTO_KEY); photoFile = null; $('prev').hidden = true;
-  $('forget').hidden = true; $('photo').value = ''; $('dropTxt').innerHTML = '📷 Click to upload a photo'; };
-const savedPhoto = localStorage.getItem(PHOTO_KEY);
-if (savedPhoto) fetch(savedPhoto).then(r => r.blob()).then(b => showPhoto(new File([b], 'face.jpg', { type: 'image/jpeg' }), true));
+$('photo').onchange = async e => { const f = e.target.files[0]; if (!f) return; showPhoto(f, 'custom'); if (!hasDefault) await savePhoto(f); };
+$('forget').onclick = e => { e.preventDefault(); $('photo').value = ''; if (!hasDefault) localStorage.removeItem(PHOTO_KEY); loadPhoto(); };
+loadPhoto();
 
 // scripts: 100 days of AI & ML. Days you made a Short for get a ✅ (saved in this browser).
 const DONE_KEY = 'doneDays';
