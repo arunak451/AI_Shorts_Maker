@@ -20,11 +20,17 @@ export async function makeAvatar(photoFile, audioBlob, hfToken, onStatus = () =>
   return clips;
 }
 
+// Square crop around the likely face position (center; upper part for portrait photos), then resize.
+// LeapTalk squeezes the whole image into 512x512, so a wide photo makes the face tiny.
 async function shrinkPhoto(file, max = 768) {
   const img = await createImageBitmap(file);
-  const s = Math.min(1, max / Math.max(img.width, img.height));
-  const c = Object.assign(document.createElement('canvas'), { width: Math.round(img.width * s), height: Math.round(img.height * s) });
-  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  const landscape = img.width > img.height * 1.2;
+  const side = Math.round(Math.min(img.width, img.height) * (landscape ? 0.8 : 1)); // tighter crop for wide photos
+  const sx = (img.width - side) / 2;
+  const sy = (img.height - side) * (landscape ? 0.3 : 0.2);
+  const out = Math.min(max, side);
+  const c = Object.assign(document.createElement('canvas'), { width: out, height: out });
+  c.getContext('2d').drawImage(img, sx, sy, side, side, 0, 0, out, out);
   return (await new Promise(r => c.toBlob(b => r(b64(b)), 'image/jpeg', 0.9)));
 }
 function b64(blob) {

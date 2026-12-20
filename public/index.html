@@ -38,7 +38,7 @@ audio{width:100%;margin-top:8px}a.dl{display:block;text-align:center;margin-top:
 <main>
 <section>
   <div class="card"><h2>1️⃣ Your face photo</h2>
-    <div class="drop" id="drop"><span id="dropTxt">📷 Click to upload a photo<br><small>Front facing, good light, plain background</small></span><img id="prev" hidden alt=""></div>
+    <div class="drop" id="drop"><span id="dropTxt">📷 Click to upload a photo<br><small>Close-up selfie works best: front facing, face in the center, good light</small></span><img id="prev" hidden alt=""></div>
     <input type="file" id="photo" accept="image/*" hidden>
   </div>
   <div class="card"><h2>2️⃣ Script</h2>
@@ -54,10 +54,10 @@ audio{width:100%;margin-top:8px}a.dl{display:block;text-align:center;margin-top:
   </div>
   <div class="card"><h2>3️⃣ Video type</h2>
     <div class="mode">
-      <label><input type="radio" name="mode" value="avatar" id="mAvatar">🗣️ Talking avatar<small>Your face talks (Hugging Face GPU, ~1-2 min)</small></label>
-      <label><input type="radio" name="mode" value="photo" checked>🖼️ Photo mode<small>Photo + voice + captions (fast, 30 sec)</small></label>
+      <label><input type="radio" name="mode" value="avatar" id="mAvatar" checked>🗣️ Talking avatar<small>Your face moves and talks (Hugging Face GPU, ~1-2 min)</small></label>
+      <label><input type="radio" name="mode" value="photo">🖼️ Photo mode<small>Still photo (no lip movement) + voice + captions, fast</small></label>
     </div>
-    <div id="hfBox" hidden><label for="hf">Hugging Face token (optional, not needed if HF_TOKEN is set on Vercel)</label><input type="text" id="hf" placeholder="hf_..."></div>
+    <div id="hfBox"><label for="hf">Hugging Face token (optional, not needed if HF_TOKEN is set on Vercel)</label><input type="text" id="hf" placeholder="hf_..."></div>
     <div class="chk"><label><input type="checkbox" id="cap" checked> Captions</label></div>
     <div class="btns"><button class="sec" id="bVoice">🎙️ Voice test</button><button class="pri" id="bGo">🚀 Generate Short</button></div>
   </div>
