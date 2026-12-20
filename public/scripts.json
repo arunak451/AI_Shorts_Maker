@@ -1,58 +1,802 @@
 [
  {
-  "id": "01",
-  "name": "AI vs ML vs Deep Learning – what's the difference?",
-  "tamil": "AI, ML, Deep Learning – மூணும் ஒண்ணுன்னு நினைக்கிறீங்களா? இல்ல! 60 seconds-ல clear பண்றேன்.\nAI-ன்னா Artificial Intelligence. Machine-ஐ மனுஷன் மாதிரி யோசிக்க வைக்கிற பெரிய field. Chess விளையாடுற computer, Siri, Alexa – எல்லாமே AI தான்.\nML-ன்னா Machine Learning. AI-க்குள்ள ஒரு part. Rules நாம எழுத வேண்டாம் – data குடுத்தா machine தானே pattern கத்துக்கும். உங்க spam folder-க்கு mail போகுது இல்ல? அது ML.\nDeep Learning-ன்னா ML-க்குள்ள இன்னொரு part. நம்ம brain-ல இருக்கிற neurons மாதிரி neural networks use பண்ணும். ChatGPT, face unlock, self-driving car – எல்லாமே Deep Learning.\nSimple-ஆ சொல்லணும்னா: AI பெரிய circle, உள்ள ML, அதுக்குள்ள Deep Learning. Useful-ஆ இருந்தா follow பண்ணுங்க, அடுத்த video-ல neural network எப்படி work ஆகுதுன்னு பார்க்கலாம்!",
+  "id": "1",
+  "name": "Day 1 – What is AI?",
+  "title": "What is AI?",
+  "summary": "AI means making machines do tasks that need human-like intelligence.",
+  "yt": "What is AI? | Day 1/100 AI in Tamil #shorts",
+  "tamil": "AI-ன்னா என்ன? நூறு நாள்ல AI, ML முழுசா கத்துக்கலாம் வாங்க! இது Day 1.\nAI-ன்னா Artificial Intelligence. மனுஷன் யோசிச்சு பண்ற வேலைகளை machine பண்ண வைக்கிறது தான் AI.\nஉங்க phone-ல face unlock, YouTube-ல அடுத்த video suggest பண்றது, Google Maps traffic சொல்றது, ChatGPT பதில் சொல்றது – எல்லாமே AI தான்.\nAI-க்கு உண்மையில அறிவு இல்ல. நிறைய data பார்த்து, அதுல pattern கண்டுபிடிச்சு, முடிவு எடுக்குது.\nஇந்த நூறு நாள்ல basics-ல இருந்து ChatGPT எப்படி வேலை செய்யுது வரைக்கும் simple Tamil-ல பார்க்கலாம்.\nநாளைக்கு Day 2: AI, ML, Deep Learning வித்தியாசம். Follow பண்ணுங்க!"
+ },
+ {
+  "id": "2",
+  "name": "Day 2 – AI vs ML vs Deep Learning",
   "title": "AI vs ML vs DL",
-  "yt": "AI vs ML vs Deep Learning 🤯 explained in 60 sec #shorts"
+  "summary": "AI is the big field, ML is inside AI, and Deep Learning is inside ML.",
+  "yt": "AI vs ML vs Deep Learning | Day 2/100 AI in Tamil #shorts",
+  "tamil": "AI, ML, Deep Learning – மூணும் ஒண்ணுன்னு நினைக்கிறீங்களா? இல்ல! Day 2-ல clear பண்றேன்.\nAI தான் பெரிய circle. Machine-ஐ smart-ஆ வேலை செய்ய வைக்கிற எல்லாமே AI.\nஅதுக்குள்ள ML – Machine Learning. இங்க rules நாம எழுதமாட்டோம். Data குடுத்தா machine தானே கத்துக்கும். Spam mail filter ஒரு ML example.\nML-க்குள்ள Deep Learning. நம்ம brain-ல இருக்கிற neurons மாதிரி neural networks use பண்ணும். Face unlock, ChatGPT எல்லாம் Deep Learning.\nSimple-ஆ: AI பெரிய பெட்டி, உள்ள ML, அதுக்குள்ள Deep Learning.\nநாளைக்கு Day 3: ML-ல மூணு வகை. Follow பண்ணுங்க!"
  },
  {
-  "id": "02",
-  "name": "How does ChatGPT talk?",
-  "tamil": "ChatGPT-க்கு உண்மையிலேயே அறிவு இருக்கா? Secret சொல்றேன்!\nChatGPT ஒரு LLM – Large Language Model. Internet-ல இருக்கிற billions of words படிச்சு train ஆகியிருக்கு.\nஅது பண்ற வேலை simple: அடுத்த word என்ன வரும்னு guess பண்ணும். \"நான் சாப்பிட...\" ன்னு சொன்னா, \"போறேன்\" ன்னு predict பண்ணும். இப்படி word by word தான் full answer-ஐ build பண்ணுது.\nஇதுக்கு Transformer ன்னு ஒரு architecture use பண்ணுது. அதுல attention ன்னு ஒரு trick – sentence-ல எந்த word முக்கியம்னு பார்த்து focus பண்ணும்.\nSo ChatGPT யோசிக்கல – ரொம்ப ரொம்ப smart-ஆ predict பண்ணுது! இதே மாதிரி AI secrets-க்கு follow பண்ணுங்க!",
-  "title": "How ChatGPT talks",
-  "yt": "How does ChatGPT talk? 🤖 Secret revealed #shorts"
+  "id": "3",
+  "name": "Day 3 – 3 Types of Machine Learning",
+  "title": "3 Types of ML",
+  "summary": "Supervised, unsupervised and reinforcement learning.",
+  "yt": "3 Types of Machine Learning | Day 3/100 AI in Tamil #shorts",
+  "tamil": "Machine Learning-ல மூணு வகை இருக்கு. Day 3-ல பார்க்கலாம்!\nஒண்ணு: Supervised Learning. Answer-ஓட data குடுப்போம். இது பூனை, இது நாய்-ன்னு label பண்ணி குடுத்தா, model கத்துக்கும். Teacher-ஓட படிக்கிற மாதிரி.\nரெண்டு: Unsupervised Learning. Label இல்லாத data. Model தானே similar-ஆ இருக்கிறதை group பண்ணும். Customers-ஐ groups-ஆ பிரிக்கிறது ஒரு example.\nமூணு: Reinforcement Learning. தப்பு பண்ணா punishment, சரியா பண்ணா reward. Game விளையாடி கத்துக்கிற மாதிரி. Robots, game AI இப்படித்தான் கத்துக்குது.\nநாளைக்கு Day 4: Data-ன்னா என்ன, ஏன் அது இவ்வளவு முக்கியம். Follow பண்ணுங்க!"
  },
  {
-  "id": "03",
-  "name": "ML roadmap from zero",
-  "tamil": "ML கத்துக்கணும், ஆனா எங்க start பண்ணணும்னு தெரியலையா? இந்த 5 steps follow பண்ணுங்க!\nStep 1: Python – basics, loops, functions. ரெண்டு weeks போதும்.\nStep 2: Maths – linear algebra, probability, கொஞ்சம் statistics. பயப்பட வேண்டாம், basics போதும்.\nStep 3: Pandas, NumPy, Matplotlib – data handle பண்ண.\nStep 4: Scikit-learn-ல regression, classification models try பண்ணுங்க.\nStep 5: Kaggle-ல real projects பண்ணுங்க. Projects தான் உங்க resume!\nஎல்லாமே free-ஆ online-ல இருக்கு. Save பண்ணிக்கோங்க, follow பண்ணுங்க – daily ஒரு AI tip வரும்!",
-  "title": "Zero to ML Roadmap",
-  "yt": "Zero to ML Roadmap 🚀 5 steps #shorts"
+  "id": "4",
+  "name": "Day 4 – Data is the fuel of AI",
+  "title": "Why data matters",
+  "summary": "Data is what models learn from; more good data usually means better models.",
+  "yt": "Data is the fuel of AI | Day 4/100 AI in Tamil #shorts",
+  "tamil": "AI-க்கு petrol என்ன தெரியுமா? Data! Day 4-ல பார்க்கலாம்.\nData-ன்னா information. Numbers, text, photos, audio, video – எல்லாமே data தான்.\nஒரு குழந்தை நிறைய பூனைகளை பார்த்து தான் பூனையை அடையாளம் கண்டுபிடிக்குது. Model-உம் அதே மாதிரி தான். நிறைய examples பார்த்தா தான் கத்துக்கும்.\nஆனா நிறைய data மட்டும் போதாது. Data நல்லா இருக்கணும். தப்பான data குடுத்தா, model-உம் தப்பா கத்துக்கும். இதை garbage in, garbage out-ன்னு சொல்லுவாங்க.\nஅதனால தான் AI companies data-வை தங்கம் மாதிரி பார்க்குறாங்க.\nநாளைக்கு Day 5: Features and labels. Follow பண்ணுங்க!"
  },
  {
-  "id": "04",
-  "name": "How does a neural network work?",
-  "tamil": "போன video-ல promise பண்ணேன் இல்ல? Neural network எப்படி work ஆகுதுன்னு 60 seconds-ல பார்க்கலாம்!\nNeural network-ன்னா layers of neurons. ஒவ்வொரு neuron-உம் ஒரு சின்ன calculator மாதிரி – number வாங்கி, கணக்கு போட்டு, அடுத்த layer-க்கு அனுப்பும்.\nExample: ஒரு photo-ல பூனையா, நாயான்னு கண்டுபிடிக்கணும். முதல் layer lines-ஐ பார்க்கும், அடுத்த layer காது, கண் மாதிரி shapes, கடைசி layer \"இது பூனை!\" ன்னு சொல்லும்.\nதப்பா சொன்னா? Backpropagation மூலமா தப்பு எவ்வளவுன்னு பார்த்து, weights-ஐ கொஞ்சம் கொஞ்சமா adjust பண்ணும். இப்படி லட்சக்கணக்கான தடவை practice பண்ணி smart ஆகும்.\nநாம school-ல maths practice பண்ணி கத்துக்கிட்டோம் இல்ல – அதே மாதிரி தான்! Follow பண்ணுங்க, அடுத்த video-ல prompt tips வருது!",
-  "title": "Neural Network 🧠",
-  "yt": "Neural Network in 60 sec 🧠 #shorts"
+  "id": "5",
+  "name": "Day 5 – Features and Labels",
+  "title": "Features & Labels",
+  "summary": "Features are the inputs a model looks at; the label is the answer it must predict.",
+  "yt": "Features and Labels | Day 5/100 AI in Tamil #shorts",
+  "tamil": "ML-ல அடிக்கடி வர்ற ரெண்டு words: Features, Labels. Day 5-ல புரிஞ்சுக்கலாம்.\nஒரு வீட்டோட விலையை predict பண்ணணும்னு வைங்க.\nவீட்டோட size, rooms எத்தனை, எந்த area, எவ்வளவு பழசு – இதெல்லாம் features. Model பார்க்கிற input தகவல்கள்.\nவீட்டோட விலை தான் label. Model கண்டுபிடிக்க வேண்டிய answer.\nTraining-ல features-உம் labels-உம் சேர்த்து குடுப்போம். Model ரெண்டுக்கும் இடையில இருக்கிற தொடர்பை கத்துக்கும். அப்புறம் புது வீட்டோட features மட்டும் குடுத்தா, விலையை சொல்லும்.\nநாளைக்கு Day 6: Training data, testing data. Follow பண்ணுங்க!"
  },
  {
-  "id": "05",
-  "name": "3 tricks to get better answers from ChatGPT",
-  "tamil": "ChatGPT உங்களுக்கு மொக்கை answer தருதா? Prompt-ல தான் problem! இந்த 3 tricks try பண்ணுங்க.\nTrick 1 – Role குடுங்க: \"நீ ஒரு expert Python teacher\" ன்னு start பண்ணுங்க. Answer quality-யே மாறும்.\nTrick 2 – Clear-ஆ சொல்லுங்க: \"Explain ML\" ன்னு கேட்காதீங்க. \"பத்து வயசு பையனுக்கு அஞ்சு lines-ல ML explain பண்ணு\" ன்னு கேளுங்க.\nTrick 3 – Example குடுங்க: உங்களுக்கு என்ன format வேணும்னு ஒரு example காட்டுங்க. அதே மாதிரி தரும்.\nBonus: answer பிடிக்கலைன்னா, \"இன்னும் simple-ஆ சொல்லு\" ன்னு follow-up கேளுங்க. முதல் answer final இல்ல!\nSave பண்ணிக்கோங்க, friends-க்கு share பண்ணுங்க!",
-  "title": "ChatGPT Prompt Tricks",
-  "yt": "ChatGPT Prompt Tricks 🔥 Better answers #shorts"
+  "id": "6",
+  "name": "Day 6 – Training vs Testing data",
+  "title": "Training vs Testing",
+  "summary": "Train on one part of the data and test on unseen data to know real performance.",
+  "yt": "Training vs Testing data | Day 6/100 AI in Tamil #shorts",
+  "tamil": "Model நல்லா கத்துக்கிச்சான்னு எப்படி தெரியும்? Day 6-ல பார்க்கலாம்.\nநம்ம data-வை ரெண்டா பிரிப்போம். பெரிய பகுதி, சுமார் எண்பது percent, training data. இதை வச்சு model கத்துக்கும்.\nமீதி இருபது percent testing data. இதை model training-ல பார்க்கவே கூடாது.\nஏன்? Exam questions-ஐ முன்னாடியே காட்டிட்டா, student நல்லா மார்க் வாங்குவான், ஆனா உண்மையா கத்துக்கிட்டானான்னு தெரியாது.\nஅதே மாதிரி, model பார்க்காத data-ல test பண்ணா தான் உண்மையான performance தெரியும்.\nநாளைக்கு Day 7: AI-க்கு ஏன் Python? Follow பண்ணுங்க!"
  },
  {
-  "id": "06",
-  "name": "Will AI take our jobs?",
-  "tamil": "AI வந்து நம்ம எல்லாரோட job-உம் போயிடுமா? உண்மையை சொல்றேன்.\nRepeat ஆகுற வேலை – data entry, basic reports, simple coding – இதெல்லாம் AI fast-ஆ பண்ணிடும். அது உண்மை தான்.\nஆனா புது jobs-உம் வருது: AI engineer, prompt engineer, data analyst, AI trainer. பத்து வருஷத்துக்கு முன்னாடி இந்த jobs-ஏ இல்ல!\nமுக்கியமான point: AI உங்க job-ஐ எடுக்காது. AI use பண்ணத் தெரிஞ்ச இன்னொரு ஆள் தான் எடுப்பாரு.\nSo பயப்படாதீங்க – கத்துக்கோங்க. தினமும் 30 minutes AI tools try பண்ணுங்க. இந்த channel-ஐ follow பண்ணுங்க, நான் சொல்லித்தரேன்!",
-  "title": "Will AI take our jobs?",
-  "yt": "Will AI take our jobs? 😱 The truth #shorts"
+  "id": "7",
+  "name": "Day 7 – Why Python for AI?",
+  "title": "Why Python for AI?",
+  "summary": "Python is simple to read and has the best AI libraries.",
+  "yt": "Why Python for AI? | Day 7/100 AI in Tamil #shorts",
+  "tamil": "AI கத்துக்க எந்த language? பெரும்பாலும் Python தான். ஏன்? Day 7.\nஒண்ணு: Python படிக்க ரொம்ப simple. English மாதிரியே இருக்கும். Beginners-க்கு easy.\nரெண்டு: AI-க்கு தேவையான libraries எல்லாம் ready-ஆ இருக்கு. NumPy, Pandas, Scikit-learn, PyTorch, TensorFlow – எல்லாம் free.\nமூணு: பெரிய community. ஏதாவது error வந்தா, Google-ல தேடினா உடனே answer கிடைக்கும்.\nGoogle, Meta, OpenAI எல்லாமே AI research-க்கு Python தான் use பண்றாங்க.\nPython basics – variables, loops, functions – ரெண்டு மூணு வாரத்துல கத்துக்கலாம்.\nநாளைக்கு Day 8: NumPy. Follow பண்ணுங்க!"
  },
  {
-  "id": "07",
-  "name": "What is overfitting? (exam example)",
-  "tamil": "ML-ல ரொம்ப common mistake – Overfitting. ஒரு exam example-ல புரிய வைக்கிறேன்!\nஒரு student போன வருஷ question paper-ஐ மட்டும் மனப்பாடம் பண்ணான். அதே questions வந்தா நூறு marks. புது question வந்தா? Fail!\nML model-உம் இதே மாதிரி தான். Training data-வை முழுசா memorize பண்ணி, புது data-ல தப்பா predict பண்ணுது. இது தான் overfitting.\nஎப்படி fix பண்ணலாம்? நிறைய data குடுங்க, model-ஐ simple-ஆ வைங்க, validation data-ல test பண்ணுங்க, dropout மாதிரி techniques use பண்ணுங்க.\nMemorize பண்ணக் கூடாது – புரிஞ்சுக்கணும்! Students-க்கும், models-க்கும். Follow பண்ணுங்க!",
-  "title": "What is Overfitting?",
-  "yt": "Overfitting = the by-heart student 📚 #shorts"
+  "id": "8",
+  "name": "Day 8 – NumPy explained",
+  "title": "NumPy in 60 sec",
+  "summary": "NumPy gives fast arrays and math, the base of most AI libraries.",
+  "yt": "NumPy explained | Day 8/100 AI in Tamil #shorts",
+  "tamil": "NumPy இல்லாம Python-ல AI இல்ல! Day 8-ல பார்க்கலாம்.\nNumPy-ன்னா Numerical Python. Numbers-ஐ வேகமா handle பண்ற library.\nNormal Python list-ல ஒரு லட்சம் numbers-ஐ கூட்டணும்னா slow-ஆ இருக்கும். NumPy array-ல அதே வேலை பல மடங்கு fast.\nImages கூட numbers தான். ஒரு photo-ன்னா pixels-ஓட பெரிய table. அதை NumPy array-ஆ தான் store பண்ணுவோம்.\nMatrix multiplication, average, maximum – எல்லாம் ஒரே line-ல பண்ணலாம்.\nPandas, Scikit-learn மாதிரி libraries எல்லாம் NumPy மேல தான் build ஆகியிருக்கு.\nநாளைக்கு Day 9: Pandas. Follow பண்ணுங்க!"
  },
  {
-  "id": "08",
-  "name": "How does AI create images?",
-  "tamil": "\"Beach-ல dance ஆடுற யானை\" ன்னு type பண்ணா AI photo தருது. எப்படி? Magic இல்ல, science!\nஇதை diffusion model ன்னு சொல்லுவாங்க. Training-ல, நல்ல photos-ல கொஞ்சம் கொஞ்சமா noise – TV static மாதிரி – add பண்ணுவாங்க, முழுசா கலைஞ்சு போற வரைக்கும்.\nஅப்புறம் AI-க்கு reverse-ஆ கத்துக்குடுப்பாங்க: noise-ல இருந்து கொஞ்சம் கொஞ்சமா clean பண்ணி photo-வை திரும்ப கொண்டு வரணும்.\nநீங்க prompt குடுக்கும் போது, AI random noise-ல இருந்து start பண்ணி, உங்க words-க்கு match ஆகுற மாதிரி step by step clean பண்ணி photo create பண்ணும்.\nபளிங்குக் கல்லுல இருந்து சிலை செதுக்குற மாதிரி! Mind blown-ன்னா follow பண்ணுங்க!",
-  "title": "How AI makes images",
-  "yt": "How does AI create images? 🎨 #shorts"
+  "id": "9",
+  "name": "Day 9 – Pandas explained",
+  "title": "Pandas in 60 sec",
+  "summary": "Pandas handles table data like Excel, in Python.",
+  "yt": "Pandas explained | Day 9/100 AI in Tamil #shorts",
+  "tamil": "Python-ல Excel மாதிரி வேலை பார்க்கணுமா? Pandas! Day 9.\nPandas-ல data-வை DataFrame-ன்னு ஒரு table-ஆ வச்சுக்குவோம். Rows, columns, Excel மாதிரியே.\nஒரு CSV file-ஐ ஒரே line-ல load பண்ணலாம்.\nMissing values கண்டுபிடிக்கலாம், columns filter பண்ணலாம், group பண்ணி average எடுக்கலாம், ரெண்டு tables-ஐ join பண்ணலாம்.\nData scientist-ஓட நேரத்துல பெரும்பகுதி data-வை clean பண்றதுல தான் போகும். அந்த வேலைக்கு Pandas தான் main tool.\nKaggle-ல ஒரு dataset எடுத்து Pandas-ல play பண்ணி பாருங்க.\nநாளைக்கு Day 10: Data visualization. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "10",
+  "name": "Day 10 – Data visualization",
+  "title": "Data Visualization",
+  "summary": "Charts help you understand data before training any model.",
+  "yt": "Data visualization | Day 10/100 AI in Tamil #shorts",
+  "tamil": "ஆயிரம் rows data-வை பார்த்தா ஒண்ணும் புரியாது. ஒரு chart பார்த்தா உடனே புரியும்! Day 10.\nData visualization-ன்னா data-வை graph-ஆ காட்டுறது.\nPython-ல Matplotlib, Seaborn மாதிரி libraries use பண்ணுவோம்.\nBar chart – categories compare பண்ண. Line chart – நேரத்தோட மாற்றம் பார்க்க. Scatter plot – ரெண்டு விஷயங்களுக்கு இடையில தொடர்பு இருக்கான்னு பார்க்க. Histogram – data எப்படி பரவியிருக்குன்னு பார்க்க.\nModel train பண்றதுக்கு முன்னாடி data-வை plot பண்ணி பார்க்கணும். தப்பான values, வித்தியாசமான patterns எல்லாம் அப்போ தான் கண்ணுக்கு தெரியும்.\nDay 10 முடிஞ்சது! நாளைக்கு Day 11: Vectors. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "11",
+  "name": "Day 11 – Vectors in AI",
+  "title": "Vectors",
+  "summary": "A vector is a list of numbers; AI turns everything into vectors.",
+  "yt": "Vectors in AI | Day 11/100 AI in Tamil #shorts",
+  "tamil": "AI-க்கு உலகமே numbers தான்! அதுக்கு முதல் படி Vectors. Day 11.\nVector-ன்னா ஒரு list of numbers. அவ்வளவு தான்.\nஒரு student-ஐ vector-ஆ சொல்லலாம்: வயசு, height, marks. மூணு numbers, ஒரு vector.\nஒரு photo-வும் vector தான். ஒரு வார்த்தையும் vector-ஆ மாத்தலாம்.\nரெண்டு vectors பக்கத்துல இருந்தா, அந்த ரெண்டு விஷயங்களும் similar-ன்னு அர்த்தம். King, Queen ரெண்டு வார்த்தைகளோட vectors பக்கத்து பக்கத்துல இருக்கும்.\nChatGPT-ல இருந்து Netflix recommendation வரைக்கும் எல்லாமே vectors-ல தான் ஓடுது.\nநாளைக்கு Day 12: Matrices. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "12",
+  "name": "Day 12 – Matrices in AI",
+  "title": "Matrices",
+  "summary": "A matrix is a table of numbers; neural networks are mostly matrix multiplication.",
+  "yt": "Matrices in AI | Day 12/100 AI in Tamil #shorts",
+  "tamil": "Neural network உள்ள என்ன நடக்குது தெரியுமா? பெரும்பாலும் Matrix multiplication தான்! Day 12.\nMatrix-ன்னா numbers-ஓட table. Rows, columns.\nஒரு black and white photo ஒரு matrix. ஒவ்வொரு pixel-உம் ஒரு number.\nநூறு students-ஓட marks table-உம் ஒரு matrix.\nNeural network-ல input vector-ஐ ஒரு weights matrix-ஓட multiply பண்ணுவோம். அது தான் ஒரு layer-ஓட வேலை.\nGPU-க்கள் இந்த matrix multiplication-ஐ ஒரே நேரத்துல லட்சக்கணக்கா பண்ணும். அதனால தான் AI-க்கு GPU தேவை.\nநாளைக்கு Day 13: Probability. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "13",
+  "name": "Day 13 – Probability in AI",
+  "title": "Probability",
+  "summary": "AI rarely says yes or no; it gives probabilities.",
+  "yt": "Probability in AI | Day 13/100 AI in Tamil #shorts",
+  "tamil": "AI எப்பவுமே நிச்சயமா சொல்லாது. Chance தான் சொல்லும்! Day 13: Probability.\nProbability-ன்னா ஒரு விஷயம் நடக்க எவ்வளவு chance இருக்குன்னு சொல்றது. Zero-ல இருந்து one வரைக்கும்.\nCoin போட்டா head வர chance பாதி. அதாவது 0.5.\nImage model ஒரு photo பார்த்து, இது பூனை 92 percent, நாய் 8 percent-ன்னு சொல்லும்.\nChatGPT-உம் அப்படித்தான். அடுத்த வார்த்தை எதுவா இருக்க அதிக chance-ன்னு கணக்கு போட்டு எழுதுது.\nWeather forecast-ல மழை வர 70 percent chance-ன்னு சொல்றதும் probability தான்.\nநாளைக்கு Day 14: Statistics basics. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "14",
+  "name": "Day 14 – Statistics basics",
+  "title": "Mean, Median, Std",
+  "summary": "Mean, median and standard deviation summarise data quickly.",
+  "yt": "Statistics basics | Day 14/100 AI in Tamil #shorts",
+  "tamil": "Data-வை ஒரே பார்வையில புரிஞ்சுக்க மூணு numbers போதும்! Day 14.\nMean – average. எல்லா values-ஐயும் கூட்டி, எண்ணிக்கையால வகுக்கணும்.\nMedian – நடுவுல இருக்கிற value. Sort பண்ணி நடு number எடுக்கணும்.\nஒரு office-ல ஒன்பது பேருக்கு முப்பதாயிரம் சம்பளம், CEO-க்கு பத்து லட்சம்-ன்னா, average ரொம்ப அதிகமா காட்டும். Median தான் உண்மையை சொல்லும்.\nStandard deviation – values எவ்வளவு பரவியிருக்குன்னு சொல்லும். Small-ஆ இருந்தா எல்லாம் average பக்கத்துல இருக்கு.\nநாளைக்கு Day 15: Derivatives, அதாவது slope. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "15",
+  "name": "Day 15 – Derivatives made simple",
+  "title": "Slope & Derivatives",
+  "summary": "A derivative tells which direction and how fast something changes.",
+  "yt": "Derivatives made simple | Day 15/100 AI in Tamil #shorts",
+  "tamil": "Calculus-ன்னா பயமா? தேவையில்ல. AI-க்கு ஒரே ஒரு idea போதும்: Slope! Day 15.\nஒரு மலை மேல நிக்கிறீங்க. எந்த பக்கம் சரிவா இருக்கு, எவ்வளவு சரிவுன்னு சொல்றது தான் slope. Math-ல இதை derivative-ன்னு சொல்லுவோம்.\nAI model-ல ஒரு error number இருக்கும். Weights-ஐ கொஞ்சம் மாத்தினா error கூடுமா குறையுமான்னு derivative சொல்லும்.\nஅதை வச்சு, error குறையுற திசையில weights-ஐ நகர்த்துவோம்.\nFormulas எல்லாம் PyTorch தானே கணக்கு போடும். நீங்க idea மட்டும் புரிஞ்சா போதும்.\nநாளைக்கு Day 16: Gradient Descent. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "16",
+  "name": "Day 16 – Gradient descent",
+  "title": "Gradient Descent",
+  "summary": "Models learn by taking small steps downhill on the error.",
+  "yt": "Gradient descent | Day 16/100 AI in Tamil #shorts",
+  "tamil": "AI எப்படி கத்துக்குது? ஒரே பதில்: Gradient Descent! Day 16.\nகண்ணை கட்டிக்கிட்டு மலையில இருந்து கீழ இறங்கணும்னு வைங்க. காலால தடவி பார்த்து, எந்த பக்கம் சரிவோ அந்த பக்கம் ஒரு அடி வைப்பீங்க. திரும்ப திரும்ப.\nModel-உம் அதே தான். Error தான் மலை. Slope பார்த்து, weights-ஐ கொஞ்சம் கொஞ்சமா மாத்தி, கீழ இறங்கும்.\nஒவ்வொரு அடியோட size-ஐ learning rate-ன்னு சொல்லுவோம். ரொம்ப பெருசா இருந்தா தாண்டி போயிடும். ரொம்ப சின்னதா இருந்தா ரொம்ப slow.\nநாளைக்கு Day 17: Linear Regression. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "17",
+  "name": "Day 17 – Linear regression",
+  "title": "Linear Regression",
+  "summary": "Fit a straight line through data to predict a number.",
+  "yt": "Linear regression | Day 17/100 AI in Tamil #shorts",
+  "tamil": "ML-ல முதல் model, ரொம்ப simple model: Linear Regression. Day 17.\nவீட்டோட size கூடினா விலையும் கூடும். இந்த data points-ஐ graph-ல போட்டு, எல்லாத்துக்கும் பக்கத்துல போற ஒரு straight line வரையறது தான் linear regression.\nஅந்த line கிடைச்சா, புது வீட்டோட size குடுத்தா விலையை சொல்லிடும்.\nLine-ஓட slope, அது எங்க ஆரம்பிக்குது – இந்த ரெண்டு numbers-ஐ தான் model கத்துக்குது. Gradient descent வச்சு.\nSales forecast, salary prediction மாதிரி numbers predict பண்ண இது தான் starting point.\nநாளைக்கு Day 18: Loss function. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "18",
+  "name": "Day 18 – Loss function and MSE",
+  "title": "Loss Function",
+  "summary": "Loss measures how wrong the model is; training makes it smaller.",
+  "yt": "Loss function and MSE | Day 18/100 AI in Tamil #shorts",
+  "tamil": "Model எவ்வளவு தப்பா இருக்குன்னு எப்படி அளக்குறது? Loss function! Day 18.\nModel சொன்ன answer-க்கும் உண்மையான answer-க்கும் இடையில இருக்கிற வித்தியாசம் தான் error.\nஎல்லா examples-ஓட error-ஐயும் சேர்த்து ஒரே number-ஆ சொல்றது தான் loss.\nNumbers predict பண்ணும்போது MSE use பண்ணுவோம். Mean Squared Error. ஒவ்வொரு error-ஐயும் square பண்ணி average எடுப்போம். பெரிய தப்புக்கு பெரிய தண்டனை.\nTraining முழுக்க ஒரே goal தான்: இந்த loss-ஐ குறைக்கணும்.\nநாளைக்கு Day 19: Logistic Regression. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "19",
+  "name": "Day 19 – Logistic regression",
+  "title": "Logistic Regression",
+  "summary": "Despite the name, it classifies: it outputs a yes/no probability.",
+  "yt": "Logistic regression | Day 19/100 AI in Tamil #shorts",
+  "tamil": "பேர்ல regression இருக்கு, ஆனா வேலை classification! Day 19: Logistic Regression.\nஇந்த mail spam-ஆ இல்லையா? இந்த customer loan திருப்பி கட்டுவாரா மாட்டாரா? இப்படி yes or no கேள்விகளுக்கு இது use ஆகும்.\nStraight line-க்கு பதிலா S shape curve use பண்ணும். அதுக்கு sigmoid-ன்னு பேர்.\nOutput எப்பவுமே zero-வுக்கும் one-க்கும் இடையில இருக்கும். அதாவது ஒரு probability.\n0.5-க்கு மேல இருந்தா yes, கீழ இருந்தா no.\nSimple, fast, explain பண்ணவும் easy. Banks இன்னும் இதை use பண்றாங்க.\nநாளைக்கு Day 20: Classification vs Regression. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "20",
+  "name": "Day 20 – Classification vs regression",
+  "title": "Classification vs Regression",
+  "summary": "Regression predicts a number; classification predicts a category.",
+  "yt": "Classification vs regression | Day 20/100 AI in Tamil #shorts",
+  "tamil": "Supervised learning-ல ரெண்டு வகை கேள்வி தான். Day 20-ல பார்க்கலாம்!\nRegression: answer ஒரு number. நாளைக்கு temperature எவ்வளவு? இந்த வீட்டோட விலை என்ன? இந்த படம் எவ்வளவு collection பண்ணும்?\nClassification: answer ஒரு category. இந்த photo பூனையா நாயா? இந்த mail spam-ஆ? இந்த review positive-ஆ negative-ஆ?\nஒரு problem பார்த்தவுடனே, answer number-ஆ category-ஆன்னு கேளுங்க. அதை வச்சு தான் model-உம் loss-உம் choose பண்ணுவோம்.\nDay 20 முடிஞ்சது! நாளைக்கு Day 21: KNN. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "21",
+  "name": "Day 21 – K-Nearest Neighbors",
+  "title": "KNN",
+  "summary": "Classify a new point by looking at its closest neighbours.",
+  "yt": "K-Nearest Neighbors | Day 21/100 AI in Tamil #shorts",
+  "tamil": "உன் friends யாருன்னு சொல்லு, நீ யாருன்னு சொல்றேன். இது தான் KNN! Day 21.\nKNN-ன்னா K Nearest Neighbors.\nஒரு புது fruit வந்திருக்கு. அதோட size, color பார்த்து, data-ல அதுக்கு ரொம்ப பக்கத்துல இருக்கிற ஐந்து fruits-ஐ எடுப்போம். அதுல நாலு mango-ன்னா, இதுவும் mango தான்.\nஇங்க K-ன்னா எத்தனை neighbors பார்க்கணும்னு சொல்ற number.\nTraining-னே இல்ல. Data-வை ஞாபகம் வச்சுக்கிட்டு, தேவைப்படும்போது compare பண்ணும். அதனால பெரிய data-ல slow ஆகும்.\nநாளைக்கு Day 22: Decision Tree. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "22",
+  "name": "Day 22 – Decision trees",
+  "title": "Decision Tree",
+  "summary": "A tree of yes/no questions that leads to an answer.",
+  "yt": "Decision trees | Day 22/100 AI in Tamil #shorts",
+  "tamil": "ஒரு game ஞாபகம் இருக்கா? Yes or no கேள்வி கேட்டு answer கண்டுபிடிக்கிறது. அது தான் Decision Tree! Day 22.\nLoan குடுக்கலாமா? சம்பளம் முப்பதாயிரத்துக்கு மேலயா? ஆமா. பழைய loan நிலுவை இருக்கா? இல்ல. அப்போ loan approve.\nModel data-வை பார்த்து, எந்த கேள்வி முதல்ல கேட்டா data நல்லா பிரியும்னு தானே கண்டுபிடிக்கும்.\nபெரிய plus: எப்படி முடிவு எடுத்துச்சுன்னு மனுஷனுக்கு தெளிவா புரியும்.\nMinus: tree ரொம்ப ஆழமா போனா, training data-வை மனப்பாடம் பண்ணிடும்.\nநாளைக்கு Day 23: Random Forest. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "23",
+  "name": "Day 23 – Random forest",
+  "title": "Random Forest",
+  "summary": "Many decision trees vote together for a stronger answer.",
+  "yt": "Random forest | Day 23/100 AI in Tamil #shorts",
+  "tamil": "ஒரு மரம் தப்பு பண்ணலாம். நூறு மரம் சேர்ந்தா? Random Forest! Day 23.\nஒரு doctor-கிட்ட கேட்கிறதை விட, பத்து doctors-கிட்ட கேட்டு majority சொல்றதை நம்பலாம் இல்லையா?\nRandom Forest நிறைய decision trees-ஐ உருவாக்கும். ஒவ்வொரு tree-க்கும் data-வோட ஒரு random பகுதி, சில random features மட்டும் குடுக்கும்.\nஅப்புறம் எல்லா trees-உம் vote போடும். Majority தான் final answer.\nதனி tree-யை விட accurate, overfitting-உம் குறைவு. Table data-க்கு இது ரொம்ப strong-ஆன default choice.\nநாளைக்கு Day 24: SVM. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "24",
+  "name": "Day 24 – Support Vector Machine",
+  "title": "SVM",
+  "summary": "SVM draws the widest possible boundary between two classes.",
+  "yt": "Support Vector Machine | Day 24/100 AI in Tamil #shorts",
+  "tamil": "ரெண்டு groups-ஐ பிரிக்கிற best line எது? SVM சொல்லும்! Day 24.\nSVM-ன்னா Support Vector Machine.\nஒரு ரோட்டுல ரெண்டு பக்கமும் வீடுகள் இருக்கு. நடுவுல ரோடு எவ்வளவு அகலமா போட முடியுமோ அவ்வளவு அகலமா போடணும். அது தான் SVM-ஓட idea.\nBoundary-க்கு ரொம்ப பக்கத்துல இருக்கிற points-க்கு support vectors-ன்னு பேர். அவங்க தான் boundary-ஐ முடிவு பண்றாங்க.\nStraight line போதலைன்னா, kernel trick use பண்ணி curve boundary கூட போடலாம்.\nDeep learning-க்கு முன்னாடி இது தான் super star.\nநாளைக்கு Day 25: Naive Bayes. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "25",
+  "name": "Day 25 – Naive Bayes",
+  "title": "Naive Bayes",
+  "summary": "A fast probability-based classifier, classic for spam filtering.",
+  "yt": "Naive Bayes | Day 25/100 AI in Tamil #shorts",
+  "tamil": "உங்க spam folder-ஓட பழைய hero: Naive Bayes! Day 25.\nஒரு mail-ல free, offer, lottery மாதிரி words இருந்தா, அது spam-ஆ இருக்க chance அதிகம்.\nNaive Bayes ஒவ்வொரு word-உம் spam mails-ல எவ்வளவு அடிக்கடி வருது, normal mails-ல எவ்வளவு வருதுன்னு கணக்கு போடும். அப்புறம் probabilities-ஐ சேர்த்து முடிவு சொல்லும்.\nNaive-ன்னு ஏன் பேர்? ஒவ்வொரு word-உம் தனித்தனி-ன்னு அப்பாவியா நம்புது. உண்மையில அப்படி இல்ல. ஆனாலும் நல்லா work ஆகுது!\nரொம்ப fast, கம்மி data போதும்.\nநாளைக்கு Day 26: K-Means clustering. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "26",
+  "name": "Day 26 – K-means clustering",
+  "title": "K-Means Clustering",
+  "summary": "Group similar items without any labels.",
+  "yt": "K-means clustering | Day 26/100 AI in Tamil #shorts",
+  "tamil": "Label இல்லாத data-வை groups-ஆ பிரிக்கணுமா? K-Means! Day 26.\nஒரு supermarket-ல ஆயிரம் customers இருக்காங்க. யாரு எப்படி வாங்குறாங்கன்னு groups-ஆ பிரிக்கணும்.\nK-Means-ல முதல்ல எத்தனை groups வேணும்னு சொல்லணும். அது தான் K.\nModel random-ஆ K center points வைக்கும். ஒவ்வொரு customer-உம் பக்கத்துல இருக்கிற center-ஓட சேரும். அப்புறம் center-ஐ group-ஓட நடுவுக்கு நகர்த்தும். மாற்றம் நிக்கிற வரைக்கும் repeat.\nஇப்படி பெரிய செலவு பண்றவங்க, offer-க்கு மட்டும் வர்றவங்க மாதிரி groups கிடைக்கும்.\nநாளைக்கு Day 27: PCA. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "27",
+  "name": "Day 27 – PCA dimensionality reduction",
+  "title": "PCA",
+  "summary": "PCA squeezes many features into a few that keep most information.",
+  "yt": "PCA dimensionality reduction | Day 27/100 AI in Tamil #shorts",
+  "tamil": "நூறு columns data-வை ரெண்டு columns-ஆ சுருக்க முடியுமா? PCA! Day 27.\nஒரு 3D object-ஓட நிழல் சுவர்ல 2D-ஆ விழும். சரியான angle-ல light அடிச்சா, அந்த நிழல் பார்த்தே object என்னன்னு புரியும்.\nPCA அதே தான் பண்ணுது. Data அதிகமா மாறுற திசைகளை கண்டுபிடிச்சு, அந்த திசைகள்ல மட்டும் data-வை வைக்கும்.\nஅதிகமான features-ஐ கம்மியா ஆக்கலாம். Training fast ஆகும், graph-ல plot பண்ணவும் முடியும்.\nஆனா புது features-க்கு நேரடி அர்த்தம் இருக்காது.\nநாளைக்கு Day 28: Overfitting. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "28",
+  "name": "Day 28 – Overfitting",
+  "title": "Overfitting",
+  "summary": "The model memorises training data and fails on new data.",
+  "yt": "Overfitting | Day 28/100 AI in Tamil #shorts",
+  "tamil": "Training-ல 100 மார்க், test-ல fail! இது தான் Overfitting. Day 28.\nஒரு student கேள்வி-பதில் எல்லாத்தையும் மனப்பாடம் பண்ணிட்டான். அதே கேள்வி வந்தா full மார்க். கொஞ்சம் மாத்தி கேட்டா ஒண்ணும் தெரியாது.\nModel-உம் அப்படித்தான். Training data-ல இருக்கிற noise-ஐ கூட கத்துக்கிட்டா, புது data-ல மோசமா பண்ணும்.\nஎப்படி கண்டுபிடிக்கிறது? Training accuracy ரொம்ப அதிகம், test accuracy ரொம்ப கம்மி.\nFix: இன்னும் அதிக data, simple model, regularization, dropout.\nநாளைக்கு Day 29: Underfitting, bias-variance. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "29",
+  "name": "Day 29 – Underfitting and bias-variance",
+  "title": "Underfitting & Bias",
+  "summary": "Too simple a model misses patterns; balance simplicity and flexibility.",
+  "yt": "Underfitting and bias-variance | Day 29/100 AI in Tamil #shorts",
+  "tamil": "Overfitting-க்கு opposite: Underfitting! Day 29.\nஇங்க student சரியா படிக்கவே இல்ல. Training-லயும் fail, test-லயும் fail.\nModel ரொம்ப simple-ஆ இருந்தா இப்படி ஆகும். Curve-ஆ இருக்கிற data-க்கு straight line போட்ட மாதிரி.\nஇதை bias-ன்னு சொல்லுவோம். Overfitting-ஐ variance-ன்னு சொல்லுவோம்.\nModel ரொம்ப simple: high bias. ரொம்ப complex: high variance. நடுவுல சரியான balance கண்டுபிடிக்கிறது தான் ML engineer-ஓட வேலை.\nஇதுக்கு பேர் bias-variance tradeoff.\nநாளைக்கு Day 30: Cross-validation. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "30",
+  "name": "Day 30 – Cross-validation",
+  "title": "Cross-Validation",
+  "summary": "Test the model on several different splits for a fair score.",
+  "yt": "Cross-validation | Day 30/100 AI in Tamil #shorts",
+  "tamil": "ஒரே ஒரு test-ல நல்லா பண்ணா போதுமா? இல்ல! Day 30: Cross-validation.\nசில நேரம் test data தற்செயலா easy-ஆ அமைஞ்சுடும். அப்போ model நல்லா இருக்கிற மாதிரி பொய்யா தெரியும்.\nK-fold cross-validation-ல data-வை ஐந்து பங்கா பிரிப்போம். ஒவ்வொரு முறையும் ஒரு பங்கை test-க்கு வச்சு, மீதி நாலுல train பண்ணுவோம். ஐந்து முறை.\nஐந்து scores-ஓட average தான் உண்மையான performance.\nகொஞ்சம் அதிக நேரம் ஆகும், ஆனா நம்பகமான result கிடைக்கும்.\nDay 30 முடிஞ்சது! நாளைக்கு Day 31: Accuracy, Precision, Recall. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "31",
+  "name": "Day 31 – Accuracy, precision and recall",
+  "title": "Accuracy, Precision, Recall",
+  "summary": "Accuracy alone can lie; precision and recall show the real picture.",
+  "yt": "Accuracy, precision and recall | Day 31/100 AI in Tamil #shorts",
+  "tamil": "99 percent accuracy-ன்னா நல்ல model தானே? இல்லாம இருக்கலாம்! Day 31.\nஆயிரம் பேர்ல பத்து பேருக்கு மட்டும் ஒரு நோய் இருக்கு. எல்லாருக்கும் நோய் இல்லன்னு சொல்ற model-க்கு கூட 99 percent accuracy வரும். ஆனா அது ஒரு நோயாளியையும் கண்டுபிடிக்கல!\nPrecision: model நோய் இருக்குன்னு சொன்னவங்கள்ல, உண்மையில எத்தனை பேருக்கு இருக்கு?\nRecall: உண்மையில நோய் இருக்கிறவங்கள்ல, எத்தனை பேரை model கண்டுபிடிச்சது?\nநோய் கண்டுபிடிக்கிறதுல recall முக்கியம். Spam filter-ல precision முக்கியம்.\nநாளைக்கு Day 32: Confusion Matrix. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "32",
+  "name": "Day 32 – Confusion matrix",
+  "title": "Confusion Matrix",
+  "summary": "A 2x2 table showing right and wrong predictions of each kind.",
+  "yt": "Confusion matrix | Day 32/100 AI in Tamil #shorts",
+  "tamil": "பேரே confusing, ஆனா idea ரொம்ப simple! Day 32: Confusion Matrix.\nஇது ஒரு நாலு கட்ட table.\nTrue Positive: spam-ஐ spam-ன்னு சரியா சொன்னது.\nTrue Negative: நல்ல mail-ஐ நல்லதுன்னு சரியா சொன்னது.\nFalse Positive: நல்ல mail-ஐ spam-ன்னு தப்பா சொன்னது. உங்க interview call spam-க்கு போயிடும்!\nFalse Negative: spam-ஐ நல்லதுன்னு விட்டது.\nஇந்த table பார்த்தா model எந்த மாதிரி தப்பு பண்ணுதுன்னு தெளிவா தெரியும். Precision, recall எல்லாம் இதுல இருந்து தான் கணக்கு போடுவோம்.\nநாளைக்கு Day 33: F1 score, ROC-AUC. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "33",
+  "name": "Day 33 – F1 score and ROC-AUC",
+  "title": "F1 & ROC-AUC",
+  "summary": "F1 balances precision and recall; AUC scores ranking quality.",
+  "yt": "F1 score and ROC-AUC | Day 33/100 AI in Tamil #shorts",
+  "tamil": "Precision வேணுமா, recall வேணுமா? ரெண்டும் வேணும்னா F1 score! Day 33.\nF1 score precision-ஐயும் recall-ஐயும் சேர்த்து ஒரே number-ஆ குடுக்கும். ரெண்டுல ஒண்ணு கம்மியா இருந்தாலும் F1 கம்மியா ஆயிடும். அதனால cheat பண்ண முடியாது.\nROC-AUC வேற மாதிரி. Model positive examples-க்கு negative examples-ஐ விட அதிக score குடுக்குதான்னு பார்க்கும்.\nAUC 1-ன்னா perfect. 0.5-ன்னா coin போடுற மாதிரி, ஒரு பயனும் இல்ல.\nImbalanced data-ல accuracy விட இந்த ரெண்டும் நம்பகமானது.\nநாளைக்கு Day 34: Feature Engineering. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "34",
+  "name": "Day 34 – Feature engineering",
+  "title": "Feature Engineering",
+  "summary": "Creating better input columns often beats a fancier model.",
+  "yt": "Feature engineering | Day 34/100 AI in Tamil #shorts",
+  "tamil": "Model-ஐ மாத்தாம accuracy-ஐ கூட்டணுமா? Feature Engineering! Day 34.\nRaw data-ல இருந்து model-க்கு உதவுற புது columns உருவாக்குறது தான் feature engineering.\nஒரு order-ஓட date மட்டும் இருக்கு. அதுல இருந்து day of week, weekend-ஆ, festival season-ஆ-ன்னு புது features எடுக்கலாம். Sales predict பண்ண இது ரொம்ப உதவும்.\nHeight, weight-ல இருந்து BMI கணக்கு போடலாம்.\nDomain knowledge தான் இங்க superpower. அந்த field-ஐ நல்லா புரிஞ்சவங்க நல்ல features உருவாக்குவாங்க.\nநாளைக்கு Day 35: Missing values. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "35",
+  "name": "Day 35 – Handling missing values",
+  "title": "Missing Values",
+  "summary": "Drop, fill with mean/median, or flag missing data.",
+  "yt": "Handling missing values | Day 35/100 AI in Tamil #shorts",
+  "tamil": "Real data-ல ஓட்டை இருக்கும்! Missing values-ஐ என்ன பண்றது? Day 35.\nForm-ல சில பேர் age போடல, சில பேர் salary போடல. Model-க்கு empty value குடுத்தா error வரும்.\nOption ஒண்ணு: அந்த rows-ஐ drop பண்ணலாம். ஆனா நிறைய data போயிடும்.\nOption ரெண்டு: average அல்லது median-ஆல fill பண்ணலாம்.\nOption மூணு: missing-ஆ இருந்ததுன்னு ஒரு புது column வச்சுக்கலாம். சில நேரம் value இல்லாததே ஒரு clue தான்.\nPandas-ல isnull, fillna வச்சு easy-ஆ பண்ணலாம்.\nநாளைக்கு Day 36: Feature Scaling. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "36",
+  "name": "Day 36 – Feature scaling",
+  "title": "Feature Scaling",
+  "summary": "Put features on a similar range so none dominates unfairly.",
+  "yt": "Feature scaling | Day 36/100 AI in Tamil #shorts",
+  "tamil": "Salary லட்சத்துல, age முப்பதுல. Model குழம்பிடும்! Day 36: Feature Scaling.\nKNN, gradient descent மாதிரி methods-ல பெரிய numbers இருக்கிற feature தான் முக்கியம்னு model நினைச்சுடும்.\nFix: எல்லா features-ஐயும் ஒரே range-க்கு கொண்டு வரணும்.\nNormalization: எல்லாத்தையும் zero-வுக்கும் one-க்கும் இடையில மாத்தும்.\nStandardization: average zero, standard deviation one-ஆ மாத்தும்.\nஒரு முக்கியமான rule: scaling-ஐ training data-ல மட்டும் fit பண்ணணும், test data-ல இல்ல.\nDecision trees-க்கு scaling தேவையில்ல.\nநாளைக்கு Day 37: Categorical data encoding. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "37",
+  "name": "Day 37 – Encoding categorical data",
+  "title": "Encoding Categories",
+  "summary": "Turn text categories into numbers with label or one-hot encoding.",
+  "yt": "Encoding categorical data | Day 37/100 AI in Tamil #shorts",
+  "tamil": "Model-க்கு Chennai, Madurai எல்லாம் புரியாது. Numbers தான் புரியும்! Day 37.\nText categories-ஐ numbers-ஆ மாத்துறது தான் encoding.\nLabel encoding: Chennai ஒண்ணு, Madurai ரெண்டு, Coimbatore மூணு. ஆனா பிரச்சனை, Coimbatore Chennai-ஐ விட பெருசுன்னு model நினைக்கும்.\nOne-hot encoding: ஒவ்வொரு city-க்கும் ஒரு column. அந்த city-ன்னா 1, இல்லன்னா 0. இப்போ எந்த order-உம் இல்ல.\nSmall, medium, large மாதிரி order இருக்கிற categories-க்கு label encoding சரி.\nநாளைக்கு Day 38: Data Leakage. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "38",
+  "name": "Day 38 – Data leakage",
+  "title": "Data Leakage",
+  "summary": "When test information sneaks into training, scores look fake-good.",
+  "yt": "Data leakage | Day 38/100 AI in Tamil #shorts",
+  "tamil": "Model 99 percent accuracy காட்டுது, ஆனா real world-ல fail ஆகுது. காரணம்: Data Leakage! Day 38.\nExam paper leak ஆன மாதிரி. Answer தெரிஞ்ச தகவல் training-க்குள்ள வந்துடுச்சு.\nExample: ஒருத்தர் loan திருப்பி கட்டுவாரான்னு predict பண்ணணும். ஆனா features-ல late payment fine column இருக்கு. அது loan முடிஞ்ச அப்புறம் தான் தெரியும்! Prediction நேரத்துல அது கிடைக்காது.\nஇன்னொரு example: split பண்றதுக்கு முன்னாடி முழு data-வையும் scale பண்றது.\nToo good to be true-ன்னா, leakage-ஆ இருக்கலாம்.\nநாளைக்கு Day 39: Hyperparameter Tuning. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "39",
+  "name": "Day 39 – Hyperparameter tuning",
+  "title": "Hyperparameter Tuning",
+  "summary": "Settings you choose before training; search them to get the best model.",
+  "yt": "Hyperparameter tuning | Day 39/100 AI in Tamil #shorts",
+  "tamil": "Model தானா கத்துக்காத settings இருக்கு. அதுக்கு பேர் Hyperparameters! Day 39.\nWeights-ஐ model training-ல கத்துக்கும். ஆனா எத்தனை trees, tree எவ்வளவு ஆழம், learning rate எவ்வளவு – இதெல்லாம் நாம தான் முடிவு பண்ணணும்.\nCar-ல seat, mirror adjust பண்ற மாதிரி.\nGrid search: எல்லா combinations-ஐயும் try பண்ணும். Slow ஆனா முழுசா.\nRandom search: random-ஆ சில combinations try பண்ணும். பெரும்பாலும் fast-ஆ நல்ல result.\nஎப்பவுமே validation data-ல தான் compare பண்ணணும், test data-ல இல்ல.\nநாளைக்கு Day 40: Scikit-learn. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "40",
+  "name": "Day 40 – Scikit-learn in 60 seconds",
+  "title": "Scikit-learn",
+  "summary": "The go-to Python library for classic ML with one simple API.",
+  "yt": "Scikit-learn in 60 seconds | Day 40/100 AI in Tamil #shorts",
+  "tamil": "Classic ML-க்கு ஒரே library: Scikit-learn! Day 40.\nLinear regression, decision tree, random forest, SVM, K-means – எல்லாமே இதுல ready.\nபெரிய plus: எல்லா models-உம் ஒரே மாதிரி use பண்ணலாம். fit-ன்னு சொன்னா train ஆகும், predict-ன்னு சொன்னா answer தரும். Model மாத்தணும்னா ஒரே line மாத்தினா போதும்.\nTrain test split, scaling, encoding, cross-validation, metrics – எல்லாமே இதுலயே இருக்கு.\nPipeline வச்சு எல்லா steps-ஐயும் ஒரே chain-ஆ கோர்க்கலாம். Leakage-உம் தவிர்க்கலாம்.\nDay 40 முடிஞ்சது! நாளைக்கு Day 41: XGBoost. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "41",
+  "name": "Day 41 – Gradient boosting and XGBoost",
+  "title": "Gradient Boosting",
+  "summary": "Trees built one after another, each fixing the previous one's mistakes.",
+  "yt": "Gradient boosting and XGBoost | Day 41/100 AI in Tamil #shorts",
+  "tamil": "Kaggle competitions-ல அடிக்கடி ஜெயிக்கிற model: XGBoost! Day 41.\nRandom forest-ல trees ஒரே நேரத்துல தனித்தனியா வளரும். Boosting-ல ஒண்ணுக்கு அப்புறம் ஒண்ணு.\nமுதல் tree ஒரு prediction பண்ணும். அது பண்ண தப்புகளை மட்டும் சரி பண்ண ரெண்டாவது tree கத்துக்கும். அப்புறம் மூணாவது. இப்படி நூறு tree.\nஒரு student ஒவ்வொரு test-லயும் தப்பான கேள்விகளை மட்டும் திரும்ப படிக்கிற மாதிரி.\nXGBoost, LightGBM, CatBoost எல்லாம் இதோட fast versions.\nTable data-க்கு இன்னும் இது தான் king.\nநாளைக்கு Day 42: Ensemble methods. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "42",
+  "name": "Day 42 – Ensemble methods",
+  "title": "Ensembles",
+  "summary": "Combining several models usually beats any single one.",
+  "yt": "Ensemble methods | Day 42/100 AI in Tamil #shorts",
+  "tamil": "ஒரு model-ஐ விட பல models சேர்ந்தா strong! Day 42: Ensembles.\nQuiz show-ல audience poll ஞாபகம் இருக்கா? ஒருத்தர் தப்பா சொல்லலாம், ஆனா நூறு பேரோட majority பெரும்பாலும் சரியா இருக்கும்.\nBagging: ஒரே மாதிரி models-ஐ data-வோட வேற வேற பகுதிகள்ல train பண்ணி vote போட வைக்கிறது. Random forest ஒரு example.\nBoosting: ஒண்ணோட தப்பை அடுத்தது சரி பண்றது. XGBoost.\nStacking: வேற வேற models-ஓட answers-ஐ இன்னொரு model-க்கு குடுத்து final முடிவு எடுக்க வைக்கிறது.\nநாளைக்கு Day 43: Recommendation Systems. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "43",
+  "name": "Day 43 – How recommendations work",
+  "title": "Recommendation Systems",
+  "summary": "Recommend items from similar users or similar items.",
+  "yt": "How recommendations work | Day 43/100 AI in Tamil #shorts",
+  "tamil": "Netflix, YouTube, Amazon எப்படி உங்களுக்கு பிடிச்சதை கரெக்டா காட்டுது? Day 43.\nCollaborative filtering: உங்களை மாதிரியே படம் பார்க்கிறவங்க வேற என்ன பார்த்தாங்க? அதை உங்களுக்கு suggest பண்ணும்.\nContent-based filtering: நீங்க action movies பார்த்தீங்கன்னா, அதே மாதிரி genre, அதே hero படங்களை காட்டும்.\nஇன்னைக்கு பெரும்பாலான apps ரெண்டையும் சேர்த்து, deep learning வச்சு use பண்றாங்க. நீங்க எவ்வளவு நேரம் பார்த்தீங்க, skip பண்ணீங்களா – எல்லாமே signals.\nநீங்க இந்த video-வை பார்க்கிறதே ஒரு recommendation system-னால தான்!\nநாளைக்கு Day 44: Anomaly Detection. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "44",
+  "name": "Day 44 – Anomaly detection",
+  "title": "Anomaly Detection",
+  "summary": "Spot rare, unusual data points such as fraud.",
+  "yt": "Anomaly detection | Day 44/100 AI in Tamil #shorts",
+  "tamil": "உங்க card-ல நடு ராத்திரி வெளிநாட்டுல ஒரு transaction. Bank உடனே block பண்ணுது. எப்படி? Day 44.\nஅதுக்கு பேர் anomaly detection. சாதாரணமா இருக்கிறதை கத்துக்கிட்டு, வித்தியாசமா இருக்கிறதை கண்டுபிடிக்கிறது.\nநீங்க வழக்கமா Chennai-ல சின்ன amounts செலவு பண்றீங்க. திடீர்னு பெரிய amount, வேற country. Model இது normal இல்லன்னு flag பண்ணும்.\nFraud detection, machine breakdown முன்னாடியே கண்டுபிடிக்கிறது, server hacking கண்டுபிடிக்கிறது – எல்லா இடத்துலயும் இது use ஆகுது.\nIsolation Forest ஒரு popular method.\nநாளைக்கு Day 45: Time Series. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "45",
+  "name": "Day 45 – Time series forecasting",
+  "title": "Time Series",
+  "summary": "Data ordered in time, used to forecast the future.",
+  "yt": "Time series forecasting | Day 45/100 AI in Tamil #shorts",
+  "tamil": "நாளைக்கு sales எவ்வளவு? அடுத்த வாரம் மழை வருமா? Time series! Day 45.\nநேரத்தோட order-ல இருக்கிற data தான் time series. Daily sales, stock price, temperature.\nஇங்க மூணு விஷயம் பார்ப்போம். Trend: நீண்ட நாள்ல மேல போகுதா கீழ போகுதா. Seasonality: Diwali, Pongal-க்கு ஒவ்வொரு வருஷமும் sales கூடுற மாதிரி repeat ஆகுற pattern. Noise: random ஏற்ற இறக்கம்.\nமுக்கியமான rule: எதிர்காலத்தை வச்சு train பண்ணக்கூடாது. பழசுல train, புதுசுல test.\nARIMA, Prophet, LSTM மாதிரி models use பண்ணுவோம்.\nநாளைக்கு Day 46: Perceptron. Deep learning ஆரம்பம்! Follow பண்ணுங்க!"
+ },
+ {
+  "id": "46",
+  "name": "Day 46 – The perceptron",
+  "title": "The Perceptron",
+  "summary": "One artificial neuron: weighted inputs, a sum, and a decision.",
+  "yt": "The perceptron | Day 46/100 AI in Tamil #shorts",
+  "tamil": "இன்னைக்கு deep learning ஆரம்பிக்குது! முதல் brick: Perceptron. Day 46.\nPerceptron-ன்னா ஒரு single artificial neuron.\nஇன்னைக்கு வெளிய போகலாமா? மழை வருமா, friends வர்றாங்களா, காசு இருக்கா – மூணு inputs. ஒவ்வொண்ணுக்கும் ஒரு importance, அதாவது weight.\nInputs-ஐ weights-ஓட multiply பண்ணி கூட்டுவோம். Total ஒரு limit-ஐ தாண்டினா yes, இல்லன்னா no.\n1958-லயே இது கண்டுபிடிக்கப்பட்டது. ஒரு neuron-ஆல simple முடிவுகள் மட்டும் எடுக்க முடியும். நிறைய neurons சேர்ந்தா தான் magic!\nநாளைக்கு Day 47: Neural Network layers. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "47",
+  "name": "Day 47 – Neural network layers",
+  "title": "Neural Network Layers",
+  "summary": "Input, hidden and output layers stack neurons into a network.",
+  "yt": "Neural network layers | Day 47/100 AI in Tamil #shorts",
+  "tamil": "ஒரு neuron போதாது. ஆயிரக்கணக்கான neurons-ஐ layers-ஆ அடுக்கினா? Neural Network! Day 47.\nInput layer: data உள்ள வர்ற இடம். ஒரு photo-ஓட pixels.\nHidden layers: நடுவுல இருக்கிற layers. இங்க தான் கத்துக்கிறது நடக்குது. முதல் layers edges, lines கண்டுபிடிக்கும். அடுத்தது கண், மூக்கு. கடைசியா முழு முகம்.\nOutput layer: final answer. இது பூனை, இது நாய்.\nநிறைய hidden layers இருந்தா அது deep network. அதனால தான் deep learning-ன்னு பேர்.\nநாளைக்கு Day 48: Activation Functions. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "48",
+  "name": "Day 48 – Activation functions",
+  "title": "Activation Functions",
+  "summary": "Non-linear functions like ReLU let networks learn curves.",
+  "yt": "Activation functions | Day 48/100 AI in Tamil #shorts",
+  "tamil": "Activation function இல்லன்னா, நூறு layers இருந்தாலும் ஒரு straight line தான்! Day 48.\nஒவ்வொரு neuron-உம் கூட்டி முடிச்ச அப்புறம் ஒரு சின்ன function வழியா போகும். அது தான் activation function.\nReLU: negative-ஆ இருந்தா zero, positive-ஆ இருந்தா அப்படியே. Simple, fast, இன்னைக்கு அதிகமா use ஆகுறது.\nSigmoid: எதையும் zero-வுக்கும் one-க்கும் இடையில மாத்தும். Probability-க்கு.\nSoftmax: பல classes-க்கு probabilities குடுக்கும், மொத்தம் one வரும்.\nஇந்த non-linearity தான் network-ஐ curves, complex patterns கத்துக்க வைக்குது.\nநாளைக்கு Day 49: Backpropagation. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "49",
+  "name": "Day 49 – Backpropagation",
+  "title": "Backpropagation",
+  "summary": "Send the error backwards to find how each weight should change.",
+  "yt": "Backpropagation | Day 49/100 AI in Tamil #shorts",
+  "tamil": "Neural network எப்படி தன் தப்பை சரி பண்ணுது? Backpropagation! Day 49.\nமுதல்ல forward pass: input உள்ள போய், layers வழியா, ஒரு answer வரும்.\nAnswer தப்பா இருந்தா, loss கணக்கு போடுவோம்.\nஅப்புறம் backward pass: அந்த error-ஐ கடைசி layer-ல இருந்து முதல் layer வரைக்கும் பின்னாடி அனுப்புவோம். ஒவ்வொரு weight-உம் இந்த தப்புக்கு எவ்வளவு காரணம்னு கணக்கு போடும்.\nCricket team தோத்த அப்புறம், ஒவ்வொரு player-உம் எவ்வளவு பொறுப்புன்னு analyse பண்ற மாதிரி.\nஅப்புறம் gradient descent வச்சு weights update.\nநாளைக்கு Day 50: Epochs, batch size, learning rate. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "50",
+  "name": "Day 50 – Epochs, batch size and learning rate",
+  "title": "Epochs & Batches",
+  "summary": "The three key training settings explained.",
+  "yt": "Epochs, batch size and learning rate | Day 50/100 AI in Tamil #shorts",
+  "tamil": "Halfway! Day 50. Training-ல அடிக்கடி வர்ற மூணு words.\nEpoch: முழு training data-வையும் model ஒரு தடவை பார்த்தா, அது ஒரு epoch. ஒரு book-ஐ ஒரு தடவை முழுசா படிச்ச மாதிரி. பொதுவா பல epochs ஓட்டுவோம்.\nBatch size: ஒரே நேரத்துல எத்தனை examples பார்த்து weights update பண்றோம். 32, 64 மாதிரி. GPU memory-ஐ பொறுத்து.\nLearning rate: ஒவ்வொரு update-லயும் எவ்வளவு பெரிய அடி வைக்கிறோம். ரொம்ப அதிகம்னா jump பண்ணிடும், ரொம்ப கம்மின்னா slow.\n50 நாள் ஆச்சு! நாளைக்கு Day 51: Optimizers, Adam. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "51",
+  "name": "Day 51 – Optimizers and Adam",
+  "title": "Optimizers & Adam",
+  "summary": "Smarter ways to update weights; Adam is the common default.",
+  "yt": "Optimizers and Adam | Day 51/100 AI in Tamil #shorts",
+  "tamil": "Gradient descent-ஓட smart version-கள் இருக்கு. அதுக்கு பேர் Optimizers! Day 51.\nSGD: basic version. ஒவ்வொரு batch-க்கும் slope பார்த்து ஒரு அடி.\nMomentum: கீழ உருள்ற பந்து மாதிரி. ஒரே திசையில போய்க்கிட்டு இருந்தா speed கூடும். சின்ன குழிகள்ல மாட்டிக்காது.\nAdam: ஒவ்வொரு weight-க்கும் தனித்தனி learning rate தானே adjust பண்ணும். Momentum-உம் இருக்கு.\nபெரும்பாலான deep learning projects-ல default choice Adam தான். எதை choose பண்றதுன்னு தெரியலன்னா, Adam-ல ஆரம்பிங்க.\nநாளைக்கு Day 52: Dropout, Regularization. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "52",
+  "name": "Day 52 – Dropout and regularization",
+  "title": "Dropout",
+  "summary": "Randomly switch off neurons so the network can't just memorise.",
+  "yt": "Dropout and regularization | Day 52/100 AI in Tamil #shorts",
+  "tamil": "Neural network மனப்பாடம் பண்றதை தடுக்க ஒரு trick: Dropout! Day 52.\nTraining நேரத்துல, ஒவ்வொரு step-லயும் சில neurons-ஐ random-ஆ off பண்ணிடுவோம்.\nஒரு cricket team-ல ஒரே star player-ஐ நம்பியிருந்தா, அவர் out ஆனா team விழுந்துடும். ஒவ்வொரு match-லயும் வேற வேற players-ஐ rest குடுத்தா, எல்லாரும் strong ஆவாங்க.\nஅதே மாதிரி, network ஒரு சில neurons-ஐ மட்டும் நம்பாம, எல்லாரையும் use பண்ண கத்துக்கும்.\nL2 regularization இன்னொரு method: பெரிய weights-க்கு penalty.\nநாளைக்கு Day 53: PyTorch vs TensorFlow. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "53",
+  "name": "Day 53 – PyTorch vs TensorFlow",
+  "title": "PyTorch vs TensorFlow",
+  "summary": "The two big deep learning frameworks and which to learn first.",
+  "yt": "PyTorch vs TensorFlow | Day 53/100 AI in Tamil #shorts",
+  "tamil": "Deep learning-க்கு எந்த framework? PyTorch-ஆ TensorFlow-ஆ? Day 53.\nTensorFlow: Google உருவாக்கினது. Keras வச்சு easy-ஆ models build பண்ணலாம். Mobile, production deploy-க்கு நல்ல tools இருக்கு.\nPyTorch: Meta உருவாக்கினது. Normal Python code மாதிரியே எழுதலாம். Debug பண்றதும் easy.\nஇன்னைக்கு research papers பெரும்பாலும் PyTorch-ல தான். Hugging Face models-உம் பெரும்பாலும் PyTorch.\nஎன்னோட suggestion: புதுசா ஆரம்பிக்கிறீங்கன்னா PyTorch கத்துக்கோங்க. Concepts ஒண்ணு தான், அப்புறம் எதுக்கு வேணாலும் மாறலாம்.\nநாளைக்கு Day 54: AI-க்கு ஏன் GPU? Follow பண்ணுங்க!"
+ },
+ {
+  "id": "54",
+  "name": "Day 54 – Why AI needs GPUs",
+  "title": "Why GPUs?",
+  "summary": "GPUs do thousands of small math operations in parallel.",
+  "yt": "Why AI needs GPUs | Day 54/100 AI in Tamil #shorts",
+  "tamil": "Gaming-க்கு உருவாக்கின GPU இன்னைக்கு AI-ஓட இதயம்! ஏன்? Day 54.\nCPU-ன்னா சில பெரிய, புத்திசாலி workers. ஒவ்வொரு வேலையையும் வேகமா, ஒண்ணொண்ணா பண்ணுவாங்க.\nGPU-ன்னா ஆயிரக்கணக்கான சின்ன workers. ஒவ்வொருத்தரும் simple கணக்கு தான், ஆனா எல்லாரும் ஒரே நேரத்துல.\nNeural network-ல கோடிக்கணக்கான simple multiplications இருக்கு. அதுக்கு GPU தான் perfect.\nஅதனால தான் NVIDIA உலகத்தோட பெரிய companies-ல ஒண்ணா ஆயிடுச்சு.\nGPU இல்லையா? Google Colab, Kaggle-ல free GPU கிடைக்கும்.\nநாளைக்கு Day 55: CNN. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "55",
+  "name": "Day 55 – Convolutional neural networks",
+  "title": "CNN",
+  "summary": "CNNs are networks built for images.",
+  "yt": "Convolutional neural networks | Day 55/100 AI in Tamil #shorts",
+  "tamil": "Face unlock, photo-ல object கண்டுபிடிக்கிறது – இதுக்கு பின்னாடி CNN! Day 55.\nCNN-ன்னா Convolutional Neural Network. Images-க்காக design பண்ணின network.\nNormal network-க்கு ஒரு photo குடுத்தா, எல்லா pixels-ஐயும் ஒரே நீள list-ஆ பார்க்கும். பக்கத்து pixels-க்கு இடையில இருக்கிற தொடர்பு போயிடும்.\nCNN சின்ன சின்ன பகுதிகளா photo-வை scan பண்ணும். முதல் layers edges, corners கண்டுபிடிக்கும். அடுத்த layers shapes. கடைசி layers முழு object.\nMedical scans, self-driving cars எல்லாம் CNN use பண்ணுது.\nநாளைக்கு Day 56: Convolution filters. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "56",
+  "name": "Day 56 – Convolution and filters",
+  "title": "Convolution Filters",
+  "summary": "A small filter slides over the image to detect patterns.",
+  "yt": "Convolution and filters | Day 56/100 AI in Tamil #shorts",
+  "tamil": "CNN-க்குள்ள என்ன நடக்குது? Filters! Day 56.\nஒரு சின்ன 3 by 3 numbers table-ஐ filter-ன்னு சொல்லுவோம்.\nஇந்த filter-ஐ photo மேல இடது பக்கத்துல இருந்து வலது பக்கம், மேல இருந்து கீழ slide பண்ணுவோம். ஒவ்வொரு இடத்துலயும் multiply பண்ணி கூட்டுவோம். இது தான் convolution.\nஒரு filter நேரான lines-ஐ கண்டுபிடிக்கும். இன்னொன்னு குறுக்கு lines. இன்னொன்னு curves.\nInstagram filters மாதிரி தான், ஆனா இந்த filters-ஐ நாம design பண்றதில்ல. Training-ல network தானே கத்துக்கும்!\nநாளைக்கு Day 57: Pooling. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "57",
+  "name": "Day 57 – Pooling layers",
+  "title": "Pooling",
+  "summary": "Pooling shrinks feature maps while keeping the strongest signals.",
+  "yt": "Pooling layers | Day 57/100 AI in Tamil #shorts",
+  "tamil": "Photo-வை சின்னதாக்கியும் முக்கியமானதை விடாம இருக்க: Pooling! Day 57.\nConvolution-க்கு அப்புறம் நிறைய data இருக்கும். அதை சுருக்கணும்.\nMax pooling: ஒவ்வொரு 2 by 2 கட்டத்துலயும் பெரிய number-ஐ மட்டும் வச்சுக்கும். மீதியை விட்டுடும். Size பாதி ஆயிடும்.\nஒரு class photo-வை zoom out பண்ணாலும் யார் யாருன்னு தெரியும் இல்லையா? அதே idea.\nPooling-னால computation குறையும். Object கொஞ்சம் இடம் மாறியிருந்தாலும் model கண்டுபிடிக்கும்.\nConvolution, pooling, convolution, pooling – இப்படி அடுக்கினா ஒரு CNN.\nநாளைக்கு Day 58: Image Classification. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "58",
+  "name": "Day 58 – Image classification",
+  "title": "Image Classification",
+  "summary": "Give the model a photo, get back a label.",
+  "yt": "Image classification | Day 58/100 AI in Tamil #shorts",
+  "tamil": "ஒரு photo குடுத்தா இது என்னன்னு சொல்லணும். Image Classification! Day 58.\nSteps இது தான். நிறைய labelled photos சேகரிக்கணும். ஒரே size-க்கு resize பண்ணணும். CNN-ஐ train பண்ணணும். Output-ல softmax probabilities.\n2012-ல ImageNet competition-ல AlexNet-ன்னு ஒரு CNN எல்லாரையும் பெரிய வித்தியாசத்துல ஜெயிச்சது. அங்க இருந்து தான் deep learning boom ஆரம்பிச்சது.\nஇன்னைக்கு plant disease கண்டுபிடிக்கிறது, X-ray-ல problem கண்டுபிடிக்கிறது, factory-ல defective products கண்டுபிடிக்கிறது – எல்லாமே image classification.\nநாளைக்கு Day 59: Transfer Learning. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "59",
+  "name": "Day 59 – Transfer learning",
+  "title": "Transfer Learning",
+  "summary": "Start from a model trained on millions of images and adapt it.",
+  "yt": "Transfer learning | Day 59/100 AI in Tamil #shorts",
+  "tamil": "Zero-ல இருந்து train பண்ண தேவையில்ல! Transfer Learning. Day 59.\nBike ஓட்ட தெரிஞ்சவங்களுக்கு scooter கத்துக்க ரொம்ப easy. Balance ஏற்கனவே தெரியும்.\nஅதே மாதிரி, லட்சக்கணக்கான photos-ல train ஆன ResNet மாதிரி model-ஐ எடுப்போம். அது edges, shapes, textures ஏற்கனவே கத்துக்கிச்சு.\nகடைசி layer-ஐ மட்டும் மாத்தி, நம்ம சின்ன dataset-ல train பண்ணுவோம். ஒரு சில நூறு photos போதும்!\nநேரம் குறையும், GPU செலவு குறையும், accuracy-உம் நல்லா வரும். Real projects-ல இது தான் normal.\nநாளைக்கு Day 60: Object Detection, YOLO. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "60",
+  "name": "Day 60 – Object detection with YOLO",
+  "title": "Object Detection YOLO",
+  "summary": "Find every object in a photo and draw a box around it.",
+  "yt": "Object detection with YOLO | Day 60/100 AI in Tamil #shorts",
+  "tamil": "Photo-ல என்ன இருக்குன்னு மட்டும் இல்ல, எங்க இருக்குன்னும் சொல்லணும். Object Detection! Day 60.\nஒரு road photo-ல மூணு cars, ரெண்டு bikes, ஒரு person. ஒவ்வொண்ணுக்கும் ஒரு box போட்டு label போடும்.\nYOLO-ன்னா You Only Look Once. Photo-வை ஒரே தடவை பார்த்து எல்லா objects-ஐயும் கண்டுபிடிக்கும். அதனால ரொம்ப fast, live video-லயும் work ஆகும்.\nCCTV, traffic camera, self-driving car, cricket ball tracking – எல்லா இடத்துலயும் இது தான்.\nUltralytics library வச்சு சில lines-ல try பண்ணலாம்.\nDay 60 முடிஞ்சது! நாளைக்கு Day 61: Segmentation. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "61",
+  "name": "Day 61 – Image segmentation",
+  "title": "Image Segmentation",
+  "summary": "Label every pixel, not just a box.",
+  "yt": "Image segmentation | Day 61/100 AI in Tamil #shorts",
+  "tamil": "Box போதாது, ஒவ்வொரு pixel-உம் என்னன்னு சொல்லணும்! Segmentation. Day 61.\nObject detection ஒரு செவ்வக box போடும். Segmentation object-ஓட சரியான shape-ஐ வெட்டி எடுக்கும்.\nZoom call-ல background blur ஆகுது இல்லையா? உங்க உடம்போட pixels எது, background எது-ன்னு model பிரிக்குது. அது தான் segmentation.\nMedical-ல tumor எவ்வளவு பெருசுன்னு அளக்கலாம். Self-driving car-ல road எது, footpath எது-ன்னு பிரிக்கலாம்.\nU-Net ஒரு popular model. Meta-வோட SAM ஒரு click-ல எதையும் segment பண்ணும்.\nநாளைக்கு Day 62: Face Recognition. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "62",
+  "name": "Day 62 – How face recognition works",
+  "title": "Face Recognition",
+  "summary": "Turn a face into a vector and compare vectors.",
+  "yt": "How face recognition works | Day 62/100 AI in Tamil #shorts",
+  "tamil": "உங்க phone உங்க முகத்தை எப்படி அடையாளம் கண்டுபிடிக்குது? Day 62.\nStep ஒண்ணு: face detection. Photo-ல முகம் எங்க இருக்குன்னு கண்டுபிடிக்கும்.\nStep ரெண்டு: முகத்தை ஒரு vector-ஆ மாத்தும். 128 அல்லது 512 numbers. இதுக்கு face embedding-ன்னு பேர்.\nStep மூணு: setup பண்ணும்போது save பண்ணின vector-ஓட compare பண்ணும். ரொம்ப பக்கத்துல இருந்தா, அது நீங்க தான். Unlock!\nGlasses போட்டாலும், தாடி வளர்ந்தாலும் work ஆகும்.\nஆனா privacy ரொம்ப முக்கியம். Permission இல்லாம யாரோட முகத்தையும் use பண்ணக்கூடாது.\nநாளைக்கு Day 63: Data Augmentation. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "63",
+  "name": "Day 63 – Data augmentation",
+  "title": "Data Augmentation",
+  "summary": "Create more training data by flipping, rotating and tweaking images.",
+  "yt": "Data augmentation | Day 63/100 AI in Tamil #shorts",
+  "tamil": "Data கம்மியா இருக்கா? புதுசா உருவாக்கலாம்! Data Augmentation. Day 63.\nஒரு பூனை photo-வை flip பண்ணா, அது இன்னும் பூனை தான். கொஞ்சம் rotate பண்ணாலும், zoom பண்ணாலும், brightness மாத்தினாலும் பூனை தான்.\nஇப்படி ஒரு photo-ல இருந்து பத்து வித்தியாசமான photos உருவாக்கலாம். Model-க்கு அதிக examples கிடைக்கும்.\nBonus: model overfitting ஆகாது. பூனை எந்த angle-ல இருந்தாலும் கண்டுபிடிக்க கத்துக்கும்.\nAudio-க்கு noise சேர்க்கலாம், text-க்கு synonyms மாத்தலாம்.\nஆனா கவனம்: number 6-ஐ தலைகீழா திருப்பினா 9 ஆயிடும்!\nநாளைக்கு Day 64: RNN. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "64",
+  "name": "Day 64 – Recurrent neural networks",
+  "title": "RNN",
+  "summary": "Networks with memory for sequences like text and audio.",
+  "yt": "Recurrent neural networks | Day 64/100 AI in Tamil #shorts",
+  "tamil": "வாக்கியத்தை புரிஞ்சுக்க முந்தின வார்த்தைகள் ஞாபகம் இருக்கணும். அதுக்கு RNN! Day 64.\nRNN-ன்னா Recurrent Neural Network.\nசாதாரண network ஒவ்வொரு input-ஐயும் தனியா பார்க்கும். RNN ஒரு வார்த்தையை படிச்சு, அதோட சுருக்கத்தை memory-ல வச்சுக்கிட்டு, அடுத்த வார்த்தைக்கு போகும்.\nநான் Chennai-ல பொறந்தேன், அதனால எனக்கு நல்லா பேச தெரியும்... அடுத்த வார்த்தை Tamil-ன்னு guess பண்ண Chennai ஞாபகம் இருக்கணும்.\nProblem: நீளமான வாக்கியங்கள்ல ஆரம்பத்துல இருந்ததை மறந்துடும்.\nநாளைக்கு Day 65: LSTM. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "65",
+  "name": "Day 65 – LSTM networks",
+  "title": "LSTM",
+  "summary": "An RNN with gates that decide what to remember and forget.",
+  "yt": "LSTM networks | Day 65/100 AI in Tamil #shorts",
+  "tamil": "RNN-க்கு மறதி அதிகம். அதுக்கு தீர்வு LSTM! Day 65.\nLSTM-ன்னா Long Short-Term Memory.\nஇதுக்குள்ள மூணு gates இருக்கு. Forget gate: எதை மறக்கலாம்னு முடிவு பண்ணும். Input gate: புதுசா எதை ஞாபகம் வச்சுக்கணும். Output gate: இப்போ எதை வெளிய சொல்லணும்.\nஒரு நல்ல student notes எடுக்கிற மாதிரி. முக்கியமானதை highlight பண்ணி, தேவையில்லாததை அடிச்சுடுவாங்க.\nTransformers வர்றதுக்கு முன்னாடி Google Translate, speech recognition எல்லாம் LSTM தான்.\nநாளைக்கு Day 66: NLP அறிமுகம். Follow பண்ணுங்க!"
+ },
+ {
+  "id": "66",
+  "name": "Day 66 – Introduction to NLP",
+  "title": "What is NLP?",
+  "summary": "NLP teaches computers to understand and generate human language.",
+  "yt": "Introduction to NLP | Day 66/100 AI in Tamil #shorts",
+  "tamil": "Computer-க்கு நம்ம மொழி புரியணும். அது தான் NLP! Day 66.\nNLP-ன்னா Natural Language Processing. மனுஷங்க பேசுற, எழுதுற மொழியை computer புரிஞ்சுக்கவும், உருவாக்கவும் வைக்கிறது.\nஎங்க எல்லாம் இருக்கு? Google Translate, WhatsApp-ல next word suggestion, Alexa, spam filter, customer care chatbots, ChatGPT.\nமொழி ரொம்ப கஷ்டம். ஒரே வார்த்தைக்கு பல அர்த்தம். Sarcasm இருக்கு. Tanglish மாதிரி கலந்து பேசுறோம்.\nஇந்த சவால்களை தான் NLP solve பண்ணுது.\nநாளைக்கு Day 67: Tokenization. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "67",
+  "name": "Day 67 – Tokenization",
+  "title": "Tokenization",
+  "summary": "Split text into small pieces called tokens before the model reads it.",
+  "yt": "Tokenization | Day 67/100 AI in Tamil #shorts",
+  "tamil": "ChatGPT உங்க வார்த்தைகளை அப்படியே படிக்கிறதில்ல. Tokens-ஆ உடைக்குது! Day 67.\nTokenization-ன்னா text-ஐ சின்ன துண்டுகளா உடைக்கிறது.\nஒரு token ஒரு முழு வார்த்தையா இருக்கலாம், அல்லது வார்த்தையோட ஒரு பகுதியா இருக்கலாம். Unhappiness-ஐ un, happi, ness-ன்னு உடைக்கலாம்.\nஒவ்வொரு token-க்கும் ஒரு ID number. Model அந்த numbers-ஐ தான் பார்க்கும்.\nஒரு சுவாரஸ்யமான விஷயம்: English-ஐ விட Tamil-க்கு அதிக tokens ஆகும். அதனால Tamil-ல பேசினா API செலவும் அதிகம்.\nநாளைக்கு Day 68: Word Embeddings. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "68",
+  "name": "Day 68 – Word embeddings",
+  "title": "Word Embeddings",
+  "summary": "Words become vectors; similar meanings land close together.",
+  "yt": "Word embeddings | Day 68/100 AI in Tamil #shorts",
+  "tamil": "King மைனஸ் Man ப்ளஸ் Woman சமம் Queen! இது எப்படி? Day 68.\nWord embedding-ன்னா ஒவ்வொரு வார்த்தையையும் ஒரு vector-ஆ, அதாவது numbers list-ஆ மாத்துறது.\nஅர்த்தம் similar-ஆ இருக்கிற வார்த்தைகள் பக்கத்து பக்கத்துல இருக்கும். Dog, puppy பக்கத்துல. Dog, car தூரத்துல.\nஇன்னும் magic: vectors-ல கணக்கு போட முடியும். King vector-ல இருந்து man-ஐ கழிச்சு woman-ஐ கூட்டினா, Queen vector பக்கத்துல வரும்!\nWord2Vec இந்த idea-வை famous ஆக்கிச்சு. இன்னைக்கு LLMs-ஓட முதல் step-உம் embeddings தான்.\nநாளைக்கு Day 69: Attention. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "69",
+  "name": "Day 69 – The attention mechanism",
+  "title": "Attention",
+  "summary": "Each word looks at the other words that matter most to it.",
+  "yt": "The attention mechanism | Day 69/100 AI in Tamil #shorts",
+  "tamil": "ChatGPT-ஓட ரகசியம் ஒரே வார்த்தை: Attention! Day 69.\nஅவன் bank-க்கு போனான், ஆனா அது மூடியிருந்துச்சு. இங்க அது-ன்னா என்ன? Bank தான்னு நமக்கு உடனே தெரியும்.\nAttention mechanism model-க்கு இதை பண்ண கத்துக்குடுக்குது. ஒவ்வொரு வார்த்தையும், வாக்கியத்துல இருக்கிற மத்த எல்லா வார்த்தைகளையும் பார்த்து, யாருக்கு அதிக கவனம் குடுக்கணும்னு score போடும்.\nRNN மாதிரி ஒண்ணொண்ணா படிக்க வேண்டாம். எல்லா வார்த்தைகளையும் ஒரே நேரத்துல பார்க்கலாம். நீளமான text-லயும் மறக்காது.\nநாளைக்கு Day 70: Transformer. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "70",
+  "name": "Day 70 – The Transformer architecture",
+  "title": "Transformers",
+  "summary": "The 2017 architecture behind ChatGPT, built on attention.",
+  "yt": "The Transformer architecture | Day 70/100 AI in Tamil #shorts",
+  "tamil": "ChatGPT-ல இருக்கிற T-ன்னா என்ன தெரியுமா? Transformer! Day 70.\n2017-ல Google researchers Attention Is All You Need-ன்னு ஒரு paper வெளியிட்டாங்க. அது தான் Transformer.\nRNN, LSTM எல்லாத்தையும் தூக்கி போட்டு, attention மட்டும் வச்சு ஒரு architecture.\nஎல்லா வார்த்தைகளையும் ஒரே நேரத்துல process பண்ண முடியும். அதனால GPU-ல ரொம்ப fast-ஆ train பண்ணலாம். பெரிய data, பெரிய models சாத்தியம் ஆச்சு.\nGPT, Claude, Gemini, BERT, image models கூட இன்னைக்கு transformers தான்.\nDay 70 முடிஞ்சது! நாளைக்கு Day 71: BERT vs GPT. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "71",
+  "name": "Day 71 – BERT vs GPT",
+  "title": "BERT vs GPT",
+  "summary": "BERT reads text to understand it; GPT writes text one token at a time.",
+  "yt": "BERT vs GPT | Day 71/100 AI in Tamil #shorts",
+  "tamil": "ரெண்டும் transformers தான். ஆனா வேலை வேற! Day 71: BERT vs GPT.\nBERT: Google உருவாக்கினது. ஒரு வாக்கியத்தை இடது, வலது ரெண்டு பக்கமும் ஒரே நேரத்துல படிக்கும். Training-ல சில வார்த்தைகளை மறைச்சு, அது என்னன்னு guess பண்ண கத்துக்கும். புரிஞ்சுக்கிறதுல expert. Google search இதை use பண்ணுது.\nGPT: OpenAI உருவாக்கினது. இடது பக்கத்துல இருந்து மட்டும் படிச்சு, அடுத்த வார்த்தையை guess பண்ணும். எழுதுறதுல expert.\nSimple-ஆ: BERT ஒரு நல்ல reader, GPT ஒரு நல்ல writer.\nநாளைக்கு Day 72: LLM-ன்னா என்ன? Follow பண்ணுங்க!"
+ },
+ {
+  "id": "72",
+  "name": "Day 72 – What is a large language model?",
+  "title": "What is an LLM?",
+  "summary": "A huge transformer trained to predict the next token on internet-scale text.",
+  "yt": "What is a large language model? | Day 72/100 AI in Tamil #shorts",
+  "tamil": "ChatGPT, Claude, Gemini – எல்லாமே LLM. அப்படின்னா என்ன? Day 72.\nLLM-ன்னா Large Language Model.\nLarge: கோடிக்கணக்கான, சில நேரம் லட்சம் கோடி parameters. Internet-ல இருக்கிற books, websites, code எல்லாத்துலயும் train ஆனது.\nஅதோட வேலை ரொம்ப simple: அடுத்த token என்னன்னு guess பண்றது. அவ்வளவு தான்.\nஆனா இவ்வளவு பெரிய scale-ல அதை பண்ணும்போது, grammar, facts, reasoning, coding எல்லாம் அதுவே கத்துக்குது.\nAutocomplete-ஓட super powerful version-ன்னு நினைச்சுக்கோங்க.\nநாளைக்கு Day 73: ChatGPT எப்படி train ஆச்சு? Follow பண்ணுங்க!"
+ },
+ {
+  "id": "73",
+  "name": "Day 73 – How ChatGPT is trained",
+  "title": "How ChatGPT is trained",
+  "summary": "Pretraining, then instruction tuning, then RLHF.",
+  "yt": "How ChatGPT is trained | Day 73/100 AI in Tamil #shorts",
+  "tamil": "ChatGPT ஒரே நாள்ல உருவாகல. மூணு stages! Day 73.\nStage ஒண்ணு: Pretraining. Internet text-ல அடுத்த வார்த்தையை guess பண்ண கத்துக்குது. இப்போ அதுக்கு நிறைய தெரியும், ஆனா பேச தெரியாது.\nStage ரெண்டு: Instruction tuning. மனுஷங்க எழுதின கேள்வி-பதில் examples-ல train பண்றாங்க. இப்போ கேள்விக்கு பதில் சொல்ல கத்துக்குது.\nStage மூணு: RLHF. Reinforcement Learning from Human Feedback. Model-ஓட ரெண்டு பதில்கள்ல எது நல்லதுன்னு மனுஷங்க rank பண்றாங்க. அதை வச்சு model இன்னும் helpful-ஆ, safe-ஆ மாறுது.\nநாளைக்கு Day 74: Context window. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "74",
+  "name": "Day 74 – Tokens and context window",
+  "title": "Context Window",
+  "summary": "The context window is how much text a model can see at once.",
+  "yt": "Tokens and context window | Day 74/100 AI in Tamil #shorts",
+  "tamil": "ChatGPT ரொம்ப நீளமான chat-ல ஆரம்பத்துல சொன்னதை மறக்குது. ஏன்? Day 74.\nஒவ்வொரு LLM-க்கும் ஒரு context window இருக்கு. ஒரே நேரத்துல எத்தனை tokens பார்க்க முடியும்ங்கிற limit.\nஉங்க கேள்வி, முந்தின messages, upload பண்ண documents, model-ஓட பதில் – எல்லாமே அந்த window-க்குள்ள அடங்கணும்.\nWindow பெருசா இருந்தா முழு book-ஐயும் ஒரே நேரத்துல படிக்க முடியும். இன்னைக்கு சில models லட்சக்கணக்கான tokens handle பண்ணும்.\nAPI-ல tokens வச்சு தான் காசு கணக்கு போடுவாங்க.\nநாளைக்கு Day 75: Prompt Engineering. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "75",
+  "name": "Day 75 – Prompt engineering",
+  "title": "Prompt Engineering",
+  "summary": "Clear role, context, examples and format get much better answers.",
+  "yt": "Prompt engineering | Day 75/100 AI in Tamil #shorts",
+  "tamil": "ஒரே AI, ஆனா கேட்கிற விதத்துல answer மாறும்! Prompt Engineering. Day 75.\nTip ஒண்ணு: context குடுங்க. நான் ஒரு college student, beginner-க்கு புரியிற மாதிரி சொல்லுன்னு சொல்லுங்க.\nTip ரெண்டு: தெளிவா கேளுங்க. எதை, எவ்வளவு நீளத்துல, எந்த format-ல வேணும்.\nTip மூணு: examples குடுங்க. இப்படி ஒரு output வேணும்னு ஒரு sample காட்டுங்க.\nTip நாலு: கஷ்டமான கேள்விக்கு step by step யோசிக்க சொல்லுங்க.\nVague-ஆ கேட்டா vague answer. Specific-ஆ கேட்டா specific answer.\nநாளைக்கு Day 76: Hallucination. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "76",
+  "name": "Day 76 – AI hallucination",
+  "title": "Hallucination",
+  "summary": "LLMs can state false things confidently; always verify.",
+  "yt": "AI hallucination | Day 76/100 AI in Tamil #shorts",
+  "tamil": "AI தைரியமா பொய் சொல்லும்! அதுக்கு பேர் Hallucination. Day 76.\nLLM-க்கு உண்மை எது, பொய் எதுன்னு தெரியாது. நம்பகமா தெரியுற அடுத்த வார்த்தையை தான் எழுதுது.\nஅதனால இல்லாத book, இல்லாத court case, தப்பான phone number எல்லாம் ரொம்ப confident-ஆ சொல்லிடும்.\nஎப்படி தவிர்க்கிறது? Source கேளுங்க, அதை நீங்களே check பண்ணுங்க. Documents குடுத்து அதுல இருந்து மட்டும் பதில் சொல்ல சொல்லுங்க. தெரியலன்னா தெரியலன்னு சொல்லு-ன்னு prompt-ல சொல்லுங்க.\nMedical, legal, money விஷயங்கள்ல கண்டிப்பா verify பண்ணணும்.\nநாளைக்கு Day 77: RAG. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "77",
+  "name": "Day 77 – Retrieval-augmented generation",
+  "title": "RAG",
+  "summary": "Fetch relevant documents first, then let the LLM answer from them.",
+  "yt": "Retrieval-augmented generation | Day 77/100 AI in Tamil #shorts",
+  "tamil": "ChatGPT-க்கு உங்க company documents தெரியாது. ஆனா RAG வச்சா தெரியும்! Day 77.\nRAG-ன்னா Retrieval Augmented Generation.\nStep ஒண்ணு: உங்க documents-ஐ சின்ன துண்டுகளா வெட்டி, ஒவ்வொண்ணையும் embedding-ஆ மாத்தி store பண்ணுவோம்.\nStep ரெண்டு: user கேள்வி கேட்டா, அந்த கேள்விக்கு பொருத்தமான துண்டுகளை தேடி எடுப்போம்.\nStep மூணு: அந்த துண்டுகளையும் கேள்வியையும் சேர்த்து LLM-க்கு குடுப்போம். இதை வச்சு பதில் சொல்லுன்னு.\nOpen book exam மாதிரி. Hallucination குறையும், புது data-வும் use பண்ணலாம்.\nநாளைக்கு Day 78: Vector Databases. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "78",
+  "name": "Day 78 – Vector databases",
+  "title": "Vector Databases",
+  "summary": "Databases that search by meaning using embeddings.",
+  "yt": "Vector databases | Day 78/100 AI in Tamil #shorts",
+  "tamil": "Keyword இல்லாமலே அர்த்தத்தை வச்சு தேடலாம்! Vector Database. Day 78.\nNormal database-ல fees-ன்னு தேடினா, fees-ங்கிற வார்த்தை இருக்கிற rows மட்டும் வரும்.\nVector database-ல text-ஐ embeddings-ஆ store பண்ணுவோம். College-க்கு எவ்வளவு கட்டணும்-ன்னு கேட்டா கூட, fees பத்தின document-ஐ கண்டுபிடிக்கும். ஏன்னா அர்த்தம் பக்கத்துல இருக்கு.\nலட்சக்கணக்கான vectors-ல ஒரு நொடிக்குள்ள பக்கத்துல இருக்கிறதை தேடும்.\nPinecone, Chroma, Qdrant, pgvector popular options. RAG-க்கு இது தான் backbone.\nநாளைக்கு Day 79: Fine-tuning vs Prompting. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "79",
+  "name": "Day 79 – Fine-tuning vs prompting",
+  "title": "Fine-tuning vs Prompting",
+  "summary": "Try prompting and RAG first; fine-tune for style or narrow tasks.",
+  "yt": "Fine-tuning vs prompting | Day 79/100 AI in Tamil #shorts",
+  "tamil": "AI-ஐ உங்க வேலைக்கு ஏத்த மாதிரி மாத்த மூணு வழி. எதை choose பண்றது? Day 79.\nPrompting: instructions, examples குடுக்கிறது. Free, fast. எப்பவுமே இதுல ஆரம்பிங்க.\nRAG: புது தகவல்கள், உங்க documents தேவைன்னா.\nFine-tuning: உங்க examples-ல model-ஐ இன்னும் கொஞ்சம் train பண்றது. ஒரு குறிப்பிட்ட style, format, அல்லது narrow task-ஐ ரொம்ப நல்லா பண்ணணும்னா.\nRule of thumb: knowledge வேணும்னா RAG. Behaviour மாறணும்னா fine-tuning.\nFine-tuning-க்கு நல்ல data, GPU, நேரம் தேவை.\nநாளைக்கு Day 80: LoRA. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "80",
+  "name": "Day 80 – LoRA fine-tuning",
+  "title": "LoRA",
+  "summary": "Train tiny add-on weights instead of the whole model.",
+  "yt": "LoRA fine-tuning | Day 80/100 AI in Tamil #shorts",
+  "tamil": "Billion parameters model-ஐ ஒரு சாதாரண GPU-ல fine-tune பண்ண முடியுமா? LoRA வச்சு முடியும்! Day 80.\nLoRA-ன்னா Low-Rank Adaptation.\nமுழு model-ஐயும் train பண்ணாம, original weights-ஐ freeze பண்ணிடுவோம். பக்கத்துல ரொம்ப சின்ன extra weights சேர்த்து, அதை மட்டும் train பண்ணுவோம்.\nஒரு பெரிய book-ஐ திருப்பி எழுதாம, sticky notes ஒட்டுற மாதிரி.\nMemory, நேரம், காசு எல்லாம் பல மடங்கு குறையும். ஒரு base model-க்கு பல LoRA adapters வச்சுக்கலாம்.\nStable Diffusion art styles பெரும்பாலும் LoRA தான்.\nDay 80 முடிஞ்சது! நாளைக்கு Day 81: AI Agents. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "81",
+  "name": "Day 81 – What are AI agents?",
+  "title": "AI Agents",
+  "summary": "An LLM that plans, uses tools and takes actions step by step.",
+  "yt": "What are AI agents? | Day 81/100 AI in Tamil #shorts",
+  "tamil": "ChatGPT பதில் சொல்லும். AI Agent வேலையே பண்ணும்! Day 81.\nAgent-ன்னா ஒரு LLM-க்கு tools குடுக்கிறது. Web search, calculator, code ஓட்டுறது, email அனுப்புறது.\nநீங்க ஒரு goal சொல்றீங்க: அடுத்த வார Chennai to Bangalore cheapest train கண்டுபிடி.\nAgent யோசிக்கும், ஒரு tool use பண்ணும், result பார்க்கும், அடுத்த step முடிவு பண்ணும். Goal முடியிற வரைக்கும் loop.\nCoding agents இப்போ முழு apps-ஐயே build பண்ணுது.\nஆனா முக்கியமான actions-க்கு மனுஷ approval வேணும்.\nநாளைக்கு Day 82: Diffusion models. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "82",
+  "name": "Day 82 – How AI image generators work",
+  "title": "Diffusion Models",
+  "summary": "Start from noise and remove it step by step, guided by text.",
+  "yt": "How AI image generators work | Day 82/100 AI in Tamil #shorts",
+  "tamil": "ஒரு prompt போட்டா AI அழகான photo உருவாக்குது. எப்படி? Day 82: Diffusion.\nTraining-ல ஒரு photo-வுக்கு கொஞ்சம் கொஞ்சமா noise சேர்ப்பாங்க. கடைசியில TV static மாதிரி வெறும் noise ஆயிடும்.\nModel அதோட opposite-ஐ கத்துக்கும்: noise-ல இருந்து கொஞ்சம் கொஞ்சமா noise-ஐ நீக்க.\nGenerate பண்ணும்போது, random noise-ல ஆரம்பிச்சு, உங்க text prompt-ஐ guide-ஆ வச்சு, step by step clean பண்ணும். கடைசியா ஒரு புது photo!\nStable Diffusion, Midjourney, DALL-E எல்லாம் இந்த idea தான். Video models-உம் அப்படித்தான்.\nநாளைக்கு Day 83: GANs. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "83",
+  "name": "Day 83 – Generative adversarial networks",
+  "title": "GANs",
+  "summary": "A generator and a discriminator compete until fakes look real.",
+  "yt": "Generative adversarial networks | Day 83/100 AI in Tamil #shorts",
+  "tamil": "ரெண்டு AI-க்கு இடையில போட்டி. அதுல இருந்து fake photos! GAN. Day 83.\nGAN-ன்னா Generative Adversarial Network.\nGenerator: fake photos உருவாக்குற கள்ள நோட்டு அடிக்கிறவன் மாதிரி.\nDiscriminator: இது real-ஆ fake-ஆன்னு கண்டுபிடிக்கிற police மாதிரி.\nரெண்டும் ஒண்ணோட ஒண்ணு போட்டி போட்டு train ஆகும். Police smart ஆனா, கள்ளன் இன்னும் smart ஆவான். கடைசியில fakes real மாதிரியே இருக்கும்.\nஇல்லாத மனுஷங்க முகங்களை உருவாக்கின thispersondoesnotexist website GAN தான்.\nஇன்னைக்கு diffusion அதிகமா use ஆகுது.\nநாளைக்கு Day 84: Speech recognition. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "84",
+  "name": "Day 84 – Speech recognition and Whisper",
+  "title": "Speech Recognition",
+  "summary": "Turning spoken audio into text, e.g. with Whisper.",
+  "yt": "Speech recognition and Whisper | Day 84/100 AI in Tamil #shorts",
+  "tamil": "நீங்க பேசுறதை AI எப்படி text-ஆ மாத்துது? Day 84: Speech Recognition.\nமுதல்ல audio-வை spectrogram-ஆ மாத்துவோம். அது sound-ஓட ஒரு picture மாதிரி. எந்த நேரத்துல எந்த frequency எவ்வளவு சத்தமா இருக்குன்னு காட்டும்.\nஅப்புறம் ஒரு transformer model அந்த picture-ஐ பார்த்து text எழுதும்.\nOpenAI-ஓட Whisper ஒரு famous open model. Tamil உட்பட நூத்துக்கணக்கான மொழிகள் புரியும். Free-ஆ download பண்ணி use பண்ணலாம்.\nYouTube auto captions, voice typing, meeting notes – எல்லாமே இது தான்.\nநாளைக்கு Day 85: Text to Speech, voice cloning. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "85",
+  "name": "Day 85 – Text to speech and voice cloning",
+  "title": "TTS & Voice Cloning",
+  "summary": "Turning text into natural speech and copying a voice from samples.",
+  "yt": "Text to speech and voice cloning | Day 85/100 AI in Tamil #shorts",
+  "tamil": "இந்த video-ல நீங்க கேட்கிற குரலே AI தான்! Day 85: Text to Speech.\nTTS-ன்னா Text to Speech. Text குடுத்தா, மனுஷன் மாதிரி பேசும்.\nபழைய TTS robot மாதிரி இருக்கும். இன்னைக்கு deep learning models உணர்ச்சியோட, சரியான இடத்துல pause விட்டு பேசுது.\nVoice cloning: ஒருத்தரோட ஒரு நிமிஷ recording குடுத்தா, அவரோட குரல்லயே எதை வேணாலும் பேச வைக்கலாம்.\nஆனா ரொம்ப கவனம். ஒருத்தரோட permission இல்லாம அவங்க குரலை clone பண்றது தப்பு. Scams-க்கு இது use ஆகுது.\nநாளைக்கு Day 86: Multimodal AI. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "86",
+  "name": "Day 86 – Multimodal AI",
+  "title": "Multimodal AI",
+  "summary": "Models that understand text, images, audio and video together.",
+  "yt": "Multimodal AI | Day 86/100 AI in Tamil #shorts",
+  "tamil": "ஒரு photo காட்டி இது என்னன்னு கேட்டா AI சொல்லுது. அது Multimodal! Day 86.\nMode-ன்னா data வகை. Text, image, audio, video.\nபழைய models ஒரே ஒரு mode தான். Text model-க்கு photo புரியாது.\nMultimodal models எல்லாத்தையும் ஒண்ணா புரிஞ்சுக்கும். ஒரு math problem photo எடுத்து solve பண்ண சொல்லலாம். Fridge photo காட்டி என்ன சமைக்கலாம்னு கேட்கலாம். Live-ஆ camera காட்டி பேசலாம்.\nஎப்படி? ஒவ்வொரு mode-ஐயும் tokens-ஆ மாத்தி, ஒரே transformer-க்குள்ள அனுப்புறாங்க.\nநாளைக்கு Day 87: Reinforcement Learning. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "87",
+  "name": "Day 87 – Reinforcement learning",
+  "title": "Reinforcement Learning",
+  "summary": "An agent learns by trial and error from rewards.",
+  "yt": "Reinforcement learning | Day 87/100 AI in Tamil #shorts",
+  "tamil": "நாய்க்கு trick கத்துக்குடுக்கிற மாதிரி AI-க்கும் கத்துக்குடுக்கலாம்! Day 87.\nReinforcement learning-ல ஒரு agent ஒரு environment-ல இருக்கும். ஒரு action எடுக்கும். நல்லதுன்னா reward, மோசம்னா penalty.\nநாய் உட்கார்ந்தா biscuit. இப்படி திரும்ப திரும்ப பண்ணி, அதிக reward வர்ற வழியை கத்துக்கும்.\nData முன்னாடியே தேவையில்ல. Trial and error தான்.\nGames, robots நடக்க கத்துக்கிறது, ad bidding, ChatGPT-ஓட RLHF – எல்லாமே இது தான்.\nExploration vs exploitation: புதுசா try பண்றதா, தெரிஞ்ச நல்ல வழியிலயே போறதா – இது தான் பெரிய கேள்வி.\nநாளைக்கு Day 88: AlphaGo கதை. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "88",
+  "name": "Day 88 – Q-learning and AlphaGo",
+  "title": "Q-Learning & AlphaGo",
+  "summary": "How RL learned to beat world champions at Go.",
+  "yt": "Q-learning and AlphaGo | Day 88/100 AI in Tamil #shorts",
+  "tamil": "2016-ல ஒரு AI உலக Go champion-ஐ தோற்கடிச்சது. Day 88: AlphaGo கதை.\nGo chess-ஐ விட ரொம்ப கஷ்டமான game. சாத்தியமான moves universe-ல இருக்கிற atoms-ஐ விட அதிகம்.\nQ-learning ஒரு basic RL method. ஒவ்வொரு நிலையிலயும் ஒவ்வொரு move-க்கும் எதிர்காலத்துல எவ்வளவு reward வரும்னு ஒரு score கத்துக்கும்.\nAlphaGo deep learning-ஐயும் RL-ஐயும் சேர்த்தது. முதல்ல மனுஷ games பார்த்து கத்துக்கிச்சு. அப்புறம் தன்னோடயே லட்சக்கணக்கான games விளையாடி இன்னும் strong ஆச்சு.\nMove 37 மனுஷங்க யோசிக்காத ஒரு move!\nநாளைக்கு Day 89: Model Deployment. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "89",
+  "name": "Day 89 – Deploying ML models",
+  "title": "Model Deployment",
+  "summary": "Getting a trained model out of the notebook and into users' hands.",
+  "yt": "Deploying ML models | Day 89/100 AI in Tamil #shorts",
+  "tamil": "Notebook-ல model work ஆகுது. ஆனா யாரும் use பண்ண முடியல. Deploy பண்ணணும்! Day 89.\nDeployment-ன்னா model-ஐ real users use பண்ற மாதிரி வைக்கிறது.\nStep ஒண்ணு: train ஆன model-ஐ file-ஆ save பண்ணணும்.\nStep ரெண்டு: அதை load பண்ணி, input வாங்கி, prediction குடுக்கிற ஒரு app அல்லது API எழுதணும்.\nStep மூணு: cloud-ல ஒரு server-ல ஏத்தணும். Hugging Face Spaces, Vercel, AWS, Google Cloud.\nGradio, Streamlit வச்சு சில நிமிஷத்துல demo app உருவாக்கலாம்.\nDeploy பண்ணின project தான் resume-ல அதிக மதிப்பு.\nநாளைக்கு Day 90: APIs. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "90",
+  "name": "Day 90 – APIs and model serving",
+  "title": "APIs & Serving",
+  "summary": "An API lets any app send input and get predictions back.",
+  "yt": "APIs and model serving | Day 90/100 AI in Tamil #shorts",
+  "tamil": "Weather app எப்படி data எடுக்குது? API மூலமா! Day 90.\nAPI-ன்னா ரெண்டு software பேசிக்கிற வழி. Hotel-ல waiter மாதிரி. நீங்க order குடுக்குறீங்க, waiter kitchen-க்கு கொண்டு போய், சாப்பாடு கொண்டு வர்றார். Kitchen-க்குள்ள என்ன நடக்குதுன்னு உங்களுக்கு தெரிய வேண்டாம்.\nML-ல, ஒரு app உங்க model-க்கு input அனுப்பும், model prediction-ஐ JSON-ஆ திருப்பி அனுப்பும்.\nPython-ல FastAPI வச்சு easy-ஆ ஒரு model API எழுதலாம்.\nOpenAI, Claude API-களும் இப்படித்தான். உங்க app-ல AI சேர்க்க ஒரு API call போதும்.\nDay 90 முடிஞ்சது! நாளைக்கு Day 91: MLOps. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "91",
+  "name": "Day 91 – What is MLOps?",
+  "title": "MLOps",
+  "summary": "DevOps for ML: versioning, automation and repeatable pipelines.",
+  "yt": "What is MLOps? | Day 91/100 AI in Tamil #shorts",
+  "tamil": "Model build பண்றது 20 percent வேலை தான். மீதி 80 percent: MLOps! Day 91.\nMLOps-ன்னா ML-ஐ real world-ல நம்பகமா ஓட வைக்கிற practices.\nData version: எந்த data-ல train பண்ணோம்னு ஞாபகம் வைக்கணும்.\nExperiment tracking: எந்த settings-ல எவ்வளவு accuracy வந்துச்சுன்னு record பண்ணணும். MLflow, Weights and Biases மாதிரி tools.\nAutomation: புது data வந்தா தானே train ஆகி, test ஆகி, deploy ஆகணும்.\nModel registry: எந்த version இப்போ production-ல ஓடுதுன்னு தெரியணும்.\nநாளைக்கு Day 92: Monitoring, Data Drift. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "92",
+  "name": "Day 92 – Model monitoring and data drift",
+  "title": "Monitoring & Drift",
+  "summary": "Real-world data changes, so deployed models must be watched.",
+  "yt": "Model monitoring and data drift | Day 92/100 AI in Tamil #shorts",
+  "tamil": "Deploy பண்ணிட்டோம், வேலை முடிஞ்சதுன்னு நினைச்சா தப்பு! Day 92: Data Drift.\nஉலகம் மாறிக்கிட்டே இருக்கு. அதனால model-க்கு வர்ற data-வும் மாறும்.\nCovid வந்தப்போ shopping patterns முழுசா மாறிடுச்சு. பழைய data-ல train ஆன sales models எல்லாம் தப்பா predict பண்ண ஆரம்பிச்சது.\nஅதனால deploy ஆன model-ஐ தொடர்ந்து monitor பண்ணணும். Input data distribution மாறுதா? Accuracy குறையுதா? Response time எவ்வளவு?\nProblem தெரிஞ்சா, புது data-ல retrain பண்ணணும்.\nநாளைக்கு Day 93: Edge AI. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "93",
+  "name": "Day 93 – Edge AI",
+  "title": "Edge AI",
+  "summary": "Running AI directly on phones and devices instead of the cloud.",
+  "yt": "Edge AI | Day 93/100 AI in Tamil #shorts",
+  "tamil": "Internet இல்லாமலே phone-ல AI ஓடுது! Edge AI. Day 93.\nEdge AI-ன்னா model-ஐ cloud server-ல இல்லாம, நேரடியா device-லயே ஓட்டுறது. Phone, smartwatch, camera, car.\nFace unlock, Google Lens offline, keyboard next word suggestion – இதெல்லாம் உங்க phone-க்குள்ளயே நடக்குது.\nPlus: fast, internet தேவையில்ல, உங்க data வெளிய போகாது. Privacy-க்கு நல்லது.\nஆனா phone-ல memory, battery கம்மி. அதனால quantization, pruning வச்சு model-ஐ சின்னதாக்குவோம்.\nTensorFlow Lite, ONNX மாதிரி tools இதுக்கு use ஆகும்.\nநாளைக்கு Day 94: AI Ethics, Bias. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "94",
+  "name": "Day 94 – AI ethics and bias",
+  "title": "AI Ethics & Bias",
+  "summary": "Models copy the biases in their data; fairness needs deliberate work.",
+  "yt": "AI ethics and bias | Day 94/100 AI in Tamil #shorts",
+  "tamil": "AI நியாயமா இருக்குமா? எப்பவும் இல்ல! Day 94: AI Bias.\nModel data-ல இருந்து தான் கத்துக்குது. Data-ல bias இருந்தா, model-உம் அதையே கத்துக்கும்.\nஒரு பெரிய company-ஓட resume screening AI பெண்களோட resumes-ஐ குறைவா rank பண்ணுச்சு. ஏன்னா பழைய hiring data-ல அதிகமா ஆண்கள் தான் இருந்தாங்க. அப்புறம் அந்த system-ஐ நிறுத்திட்டாங்க.\nFace recognition சில skin tones-ல அதிக தப்பு பண்ணுது.\nFix: பல்வேறு மக்களோட data, groups வாரியா test பண்றது, மனுஷ review.\nAI build பண்றவங்களுக்கு பொறுப்பு அதிகம்.\nநாளைக்கு Day 95: Deepfakes, AI Safety. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "95",
+  "name": "Day 95 – Deepfakes and AI safety",
+  "title": "Deepfakes & Safety",
+  "summary": "How to spot fakes and use AI responsibly.",
+  "yt": "Deepfakes and AI safety | Day 95/100 AI in Tamil #shorts",
+  "tamil": "நீங்க பார்க்கிற video உண்மையா? இன்னைக்கு சொல்றது கஷ்டம்! Day 95: Deepfakes.\nDeepfake-ன்னா AI வச்சு ஒருத்தர் பேசாததை பேசின மாதிரி, பண்ணாததை பண்ணின மாதிரி video, audio உருவாக்குறது.\nFamily member குரல்ல call பண்ணி அவசரமா பணம் கேட்கிற scams நடக்குது.\nஎப்படி தப்பிக்கிறது? அவசரப்படாதீங்க. வேற number-ல திரும்ப call பண்ணி confirm பண்ணுங்க. Family-ல ஒரு secret code word வச்சுக்கோங்க.\nநானும் இந்த channel-ல AI avatar use பண்றேன். ஆனா அது என் முகம், என் permission-ஓட, AI-ன்னு தெளிவா சொல்லியிருக்கேன்.\nநாளைக்கு Day 96: Kaggle. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "96",
+  "name": "Day 96 – Getting started with Kaggle",
+  "title": "Kaggle",
+  "summary": "Free datasets, notebooks, GPUs and competitions for practice.",
+  "yt": "Getting started with Kaggle | Day 96/100 AI in Tamil #shorts",
+  "tamil": "AI practice பண்ண best free இடம்: Kaggle! Day 96.\nKaggle-ல ஆயிரக்கணக்கான free datasets இருக்கு. Cricket, movies, health, எதுவும்.\nFree notebooks, free GPU-உம் கிடைக்கும். உங்க laptop-ல எதுவும் install பண்ண வேண்டாம்.\nCompetitions: companies ஒரு problem குடுப்பாங்க. உலகம் முழுக்க இருக்கிறவங்க போட்டி போடுவாங்க. பரிசுகளும் உண்டு.\nBeginners Titanic competition-ல ஆரம்பிக்கலாம். யாரு தப்பிச்சாங்கன்னு predict பண்றது.\nமத்தவங்க notebooks-ஐ படிச்சு கத்துக்கலாம். Free courses-உம் இருக்கு.\nநாளைக்கு Day 97: Portfolio projects. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "97",
+  "name": "Day 97 – AI portfolio project ideas",
+  "title": "Portfolio Projects",
+  "summary": "Build and share real projects to prove your skills.",
+  "yt": "AI portfolio project ideas | Day 97/100 AI in Tamil #shorts",
+  "tamil": "Certificate-ஐ விட project தான் job வாங்கி தரும்! Day 97.\nBeginner: house price prediction, spam classifier, movie recommender.\nIntermediate: Tamil handwritten letters recognition, crop disease detection from leaf photos, cricket score predictor.\nAdvanced: உங்க college notes-ல RAG chatbot, Tamil voice assistant, ஒரு AI agent.\nமுக்கியமான tips: GitHub-ல code போடுங்க, நல்ல README எழுதுங்க. Deploy பண்ணி live link குடுங்க. நீங்க என்ன கத்துக்கிட்டீங்கன்னு LinkedIn-ல எழுதுங்க.\nTutorial copy பண்ணாம, உங்களுக்கு தெரிஞ்ச ஒரு real problem-ஐ solve பண்ணுங்க.\nநாளைக்கு Day 98: AI Career roles. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "98",
+  "name": "Day 98 – AI career roles",
+  "title": "AI Career Roles",
+  "summary": "Data analyst, data scientist, ML engineer, AI engineer and researcher.",
+  "yt": "AI career roles | Day 98/100 AI in Tamil #shorts",
+  "tamil": "AI-ல என்ன என்ன jobs இருக்கு? Day 98.\nData Analyst: data-வை analyse பண்ணி, charts, reports உருவாக்குவாங்க. SQL, Excel, Python. ஆரம்பிக்க easy.\nData Scientist: data-ல இருந்து insights, ML models. Statistics strong-ஆ இருக்கணும்.\nML Engineer: models-ஐ production-ல ஓட வைப்பாங்க. Coding, MLOps.\nAI Engineer: LLMs, RAG, agents வச்சு products build பண்ணுவாங்க. இப்போ ரொம்ப demand.\nResearch Scientist: புது models கண்டுபிடிப்பாங்க. பெரும்பாலும் PhD தேவை.\nஉங்களுக்கு பிடிச்சதுல ஆரம்பிங்க. எல்லா பாதையும் Python-ல தான் ஆரம்பிக்குது.\nநாளைக்கு Day 99: Free resources. Follow பண்ணுங்க!"
+ },
+ {
+  "id": "99",
+  "name": "Day 99 – Free resources to learn AI",
+  "title": "Free Learning Resources",
+  "summary": "The best free courses and sites to keep learning.",
+  "yt": "Free resources to learn AI | Day 99/100 AI in Tamil #shorts",
+  "tamil": "காசு இல்லாமலே AI கத்துக்கலாம்! Day 99: Best free resources.\nPython: freeCodeCamp, CS50P.\nMachine Learning: Andrew Ng-ஓட Machine Learning Specialization, audit பண்ணா free. Google ML Crash Course.\nDeep Learning: fast.ai course, practical-ஆ இருக்கும். 3Blue1Brown neural networks videos, concepts ரொம்ப தெளிவா புரியும்.\nLLMs: Hugging Face course, free.\nPractice: Kaggle Learn, Kaggle competitions.\nTamil-ல கத்துக்க? இந்த channel இருக்கு!\nஒரு நாளைக்கு ஒரு மணி நேரம், consistent-ஆ இருந்தா போதும்.\nநாளைக்கு Day 100! Final episode. Miss பண்ணாதீங்க!"
+ },
+ {
+  "id": "100",
+  "name": "Day 100 – 100 days of AI: recap",
+  "title": "Day 100: We did it!",
+  "summary": "A recap of the whole journey and what to do next.",
+  "yt": "100 days of AI: recap | Day 100/100 AI in Tamil #shorts",
+  "tamil": "Day 100! நாம சாதிச்சுட்டோம்!\nநூறு நாள்ல என்ன கத்துக்கிட்டோம்? AI, ML basics. Data, Python, NumPy, Pandas. Math-ல vectors, gradient descent. Classic ML models. Neural networks, CNN, Transformers. ChatGPT எப்படி வேலை செய்யுது, RAG, AI agents. Deployment, ethics, career.\nஇப்போ உங்க வேலை: இதுல ஏதாவது ஒரு topic எடுத்து, ஒரு சின்ன project build பண்ணுங்க. படிக்கிறதை விட build பண்றது தான் உண்மையான learning.\nநூறு நாள் கூட இருந்ததுக்கு ரொம்ப நன்றி! அடுத்த series என்னவா இருக்கணும்னு comment-ல சொல்லுங்க.\nFollow பண்ணுங்க, கத்துக்கிட்டே இருங்க!"
  }
 ]

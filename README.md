@@ -22,7 +22,7 @@ A 60-second Short uses about 30 seconds of Hugging Face GPU time.
 
 ## Usage
 1. Upload a face photo (front facing, good light, plain background).
-2. Pick a ready script or paste your own Tamil script.
+2. Pick a day from "100 Days of AI & ML" (days you finished get a ✅) or paste your own Tamil script.
 3. Choose **🗣️ Talking avatar** (or the faster **🖼️ Photo mode**) and click **🚀 Generate Short**.
 4. Download the video and upload it to YouTube Shorts.
 
@@ -40,7 +40,7 @@ Only clone your own voice, or a voice you have permission to use.
 - `api/voice.py` – Tamil text-to-speech (Fish Audio or edge-tts)
 - `public/captions.js` – caption timing for voices without word timings
 - `api/avatar.py` – talking avatar through the Hugging Face LeapTalk Space
-- `scripts/` – 8 ready scripts (English meaning + Tamil voiceover text)
+- `scripts/100days/` – the 100 daily scripts (`b01.py` … `b10.py`); run `python3 scripts/100days/build.py` after editing to rebuild `public/scripts.json`
 
 ## Limits
 - Needs a recent Chrome or Edge (WebCodecs). Safari/Firefox may not render.

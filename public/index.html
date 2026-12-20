@@ -43,8 +43,8 @@ audio{width:100%;margin-top:8px}a.dl{display:block;text-align:center;margin-top:
     <a href="#" id="forget" class="hint" hidden>Forget saved photo</a>
   </div>
   <div class="card"><h2>2️⃣ Script</h2>
-    <label for="pick">Pick a ready script (optional)</label>
-    <select id="pick"><option value="">— Select —</option></select>
+    <label for="pick">100 Days of AI &amp; ML – pick a day <small id="dayInfo" class="hint"></small></label>
+    <select id="pick"><option value="">— Write my own script —</option></select>
     <label for="script">Tamil script (Tamil letters give the best voice)</label>
     <textarea id="script" placeholder="AI, ML, Deep Learning – மூணும் ஒண்ணுன்னு நினைக்கிறீங்களா?..."></textarea>
     <div class="row">
@@ -80,6 +80,7 @@ audio{width:100%;margin-top:8px}a.dl{display:block;text-align:center;margin-top:
     <audio id="aud" controls hidden></audio>
     <div class="phone" id="phone">9:16 preview</div>
     <a class="dl" id="dl" hidden download>⬇️ Download Short</a>
+    <div id="ytBox" hidden><label for="ytTitle">YouTube title</label><div style="display:flex;gap:8px"><input type="text" id="ytTitle" readonly style="flex:1"><button type="button" id="copyYt" class="sec">Copy</button></div></div>
     <p class="hint">When uploading, mention "AI avatar" in the YouTube description.</p>
   </div>
 </aside>

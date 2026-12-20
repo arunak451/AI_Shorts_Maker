@@ -25,10 +25,25 @@ $('forget').onclick = e => { e.preventDefault(); localStorage.removeItem(PHOTO_K
 const savedPhoto = localStorage.getItem(PHOTO_KEY);
 if (savedPhoto) fetch(savedPhoto).then(r => r.blob()).then(b => showPhoto(new File([b], 'face.jpg', { type: 'image/jpeg' }), true));
 
-// scripts
-fetch('scripts.json').then(r => r.json()).then(list => { scripts = list;
-  list.forEach((s, i) => $('pick').add(new Option(`${s.id}. ${s.name}`, i))); });
-$('pick').onchange = e => { const s = scripts[e.target.value]; if (!s) return; $('script').value = s.tamil; $('title').value = s.title; lastVoice = null; };
+// scripts: 100 days of AI & ML. Days you made a Short for get a ✅ (saved in this browser).
+const DONE_KEY = 'doneDays';
+const doneDays = () => new Set(JSON.parse(localStorage.getItem(DONE_KEY) || '[]'));
+let picked = null;
+function fillPicker() {
+  const done = doneDays(), sel = $('pick'), keep = sel.value;
+  sel.length = 1;
+  scripts.forEach((s, i) => sel.add(new Option(`${done.has(s.id) ? '✅ ' : ''}${s.name}`, i)));
+  sel.value = keep;
+  $('dayInfo').textContent = `${done.size}/${scripts.length} days done`;
+}
+fetch('scripts.json').then(r => r.json()).then(list => {
+  scripts = list; fillPicker();
+  // preselect the first day not done yet (script box only if it is empty)
+  const done = doneDays(), next = list.findIndex(s => !done.has(s.id));
+  if (next >= 0 && !$('script').value.trim()) { $('pick').value = next; $('pick').onchange({ target: $('pick') }); }
+});
+$('pick').onchange = e => { const s = scripts[e.target.value]; picked = s || null; $('ytBox').hidden = true;
+  if (!s) return; $('script').value = s.tamil; $('title').value = s.title; lastVoice = null; };
 $('script').oninput = () => lastVoice = null;
 $('rate').oninput = e => { $('rateV').textContent = `${e.target.value >= 0 ? '+' : ''}${e.target.value}%`; lastVoice = null; };
 // voice choice + cloned Fish voice ID are remembered in this browser
@@ -89,7 +104,14 @@ $('bGo').onclick = async () => {
     const url = URL.createObjectURL(blob);
     $('phone').innerHTML = ''; const pv = document.createElement('video'); pv.src = url; pv.controls = true; $('phone').append(pv);
     Object.assign($('dl'), { href: url, download: `short_${Date.now()}.${ext}`, hidden: false });
+    if (picked) {
+      $('dl').download = `day${picked.id.padStart(3, '0')}_short.${ext}`;
+      const done = doneDays(); done.add(picked.id); localStorage.setItem(DONE_KEY, JSON.stringify([...done])); fillPicker();
+      $('ytTitle').value = picked.yt; $('ytBox').hidden = false;
+    }
     status(`✅ Short ready! (${ext.toUpperCase()}) Download it and upload to YouTube 🚀`, 'ok'); progress(1);
   } catch (e) { console.error(e); status(`❌ ${e.message}`, 'bad'); progress(0); }
   busy(false);
 };
+
+$('copyYt').onclick = () => { navigator.clipboard.writeText($('ytTitle').value); $('copyYt').textContent = '✅ Copied'; setTimeout(() => $('copyYt').textContent = 'Copy', 1500); };
