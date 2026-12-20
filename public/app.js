@@ -6,10 +6,23 @@ let photoFile = null, scripts = [], lastVoice = null;
 const status = (msg, cls = '') => { $('status').textContent = msg; $('status').className = cls; };
 const progress = p => $('bar').style.width = `${Math.round(p * 100)}%`;
 
-// photo
+// photo – remembered in this browser (localStorage), never uploaded anywhere except for generation
+const PHOTO_KEY = 'facePhoto';
+const showPhoto = (file, saved) => { photoFile = file; $('prev').src = URL.createObjectURL(file); $('prev').hidden = false;
+  $('dropTxt').innerHTML = saved ? '✅ Your saved photo<br><small>Click to change</small>' : '✅ Photo ready (saved for next time)<br><small>Click to change</small>';
+  $('forget').hidden = false; };
+async function savePhoto(file, max = 1024) {
+  const img = await createImageBitmap(file), s = Math.min(1, max / Math.max(img.width, img.height));
+  const c = Object.assign(document.createElement('canvas'), { width: Math.round(img.width * s), height: Math.round(img.height * s) });
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  try { localStorage.setItem(PHOTO_KEY, c.toDataURL('image/jpeg', 0.9)); } catch { /* storage full: just don't remember */ }
+}
 $('drop').onclick = () => $('photo').click();
-$('photo').onchange = e => { photoFile = e.target.files[0]; if (!photoFile) return;
-  $('prev').src = URL.createObjectURL(photoFile); $('prev').hidden = false; $('dropTxt').innerHTML = '✅ Photo ready<br><small>Click to change</small>'; };
+$('photo').onchange = async e => { const f = e.target.files[0]; if (!f) return; showPhoto(f, false); await savePhoto(f); };
+$('forget').onclick = e => { e.preventDefault(); localStorage.removeItem(PHOTO_KEY); photoFile = null; $('prev').hidden = true;
+  $('forget').hidden = true; $('photo').value = ''; $('dropTxt').innerHTML = '📷 Click to upload a photo'; };
+const savedPhoto = localStorage.getItem(PHOTO_KEY);
+if (savedPhoto) fetch(savedPhoto).then(r => r.blob()).then(b => showPhoto(new File([b], 'face.jpg', { type: 'image/jpeg' }), true));
 
 // scripts
 fetch('scripts.json').then(r => r.json()).then(list => { scripts = list;
