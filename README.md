@@ -15,7 +15,7 @@ A 60-second Short uses about 30 seconds of Hugging Face GPU time.
 1. Vercel → **Add New → Project** → import this repo. Framework preset: **Other**. Leave build settings empty.
 2. Under **Environment Variables**, add `HF_TOKEN` = your Hugging Face token (huggingface.co/settings/tokens, a *Read* token).
 3. For Fish Audio voices, add `FISH_API_KEY` = your Fish Audio API key (fish.audio → Developers → API keys).
-   Optional: `FISH_MODEL` (default `s2.1-pro-free`; paid models such as `s2-pro` need API credit).
+   Optional: `FISH_MODEL` (default `s2.1-pro-free`; paid models such as `s2-pro` need API credit; the Speed slider works only with paid Fish models and Microsoft voices).
 4. Click **Deploy** and open `https://<project>.vercel.app`.
 
 > ⚠️ With `HF_TOKEN` set, everyone who uses your site spends your Hugging Face GPU quota. Keep the link private.

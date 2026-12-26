@@ -61,14 +61,15 @@ $('pick').onchange = e => { const s = scripts[e.target.value]; picked = s || nul
   $('ytTitle').value = s ? s.yt : ''; $('ytDesc').value = s ? s.desc : '';
   lastShort = null; syncUpload(); refreshThumb(); };
 $('script').oninput = () => lastVoice = null;
-$('rate').oninput = e => { $('rateV').textContent = `${e.target.value >= 0 ? '+' : ''}${e.target.value}%`; lastVoice = null; };
+const showRate = () => { const v = $('rate').value; $('rateV').textContent = `${v >= 0 ? '+' : ''}${v}%`; };
+$('rate').oninput = () => { showRate(); lastVoice = null; };
 // voice choice + cloned Fish voice ID are remembered in this browser
 const voiceId = () => $('voice').value === 'fish:custom' ? `fish:${$('fishId').value.trim().toLowerCase()}` : $('voice').value;
 $('voice').value = localStorage.getItem('voice') || $('voice').value;
 $('fishId').value = localStorage.getItem('fishId') || '';
 const syncFish = () => { $('fishBox').hidden = $('voice').value !== 'fish:custom'; };
 syncFish();
-$('voice').onchange = () => { lastVoice = null; localStorage.setItem('voice', $('voice').value); syncFish(); };
+$('voice').onchange = () => { lastVoice = null; showRate(); localStorage.setItem('voice', $('voice').value); syncFish(); };
 $('fishId').oninput = () => { lastVoice = null; localStorage.setItem('fishId', $('fishId').value.trim()); };
 
 // mode
@@ -85,6 +86,7 @@ async function getVoice() {
     body: JSON.stringify({ text, voice: voiceId(), rate: +$('rate').value }) });
   const d = await r.json().catch(() => ({ error: `Server error ${r.status}` }));
   if (!r.ok || d.error) throw new Error(d.error || `Server error ${r.status}`);
+  if (d.rateApplied === false) $('rateV').textContent = 'normal (free Fish voice has no speed control)';
   const blob = await (await fetch(`data:audio/mpeg;base64,${d.audio}`)).blob();
   const subs = d.subs || await estimateSubs(blob, text);
   lastVoice = { blob, url: URL.createObjectURL(blob), subs };

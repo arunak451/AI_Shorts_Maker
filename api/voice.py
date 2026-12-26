@@ -1,4 +1,4 @@
-"""POST /api/voice  {text, voice, rate}  ->  {audio: base64 mp3, subs: [{start, end, text}] | null}
+"""POST /api/voice  {text, voice, rate}  ->  {audio: base64 mp3, subs: [{start, end, text}] | null, rateApplied}
 
 voice: an edge-tts voice name, or "fish:<reference_id>" for a Fish Audio voice (needs FISH_API_KEY).
 Fish Audio returns no word timings, so subs is null and the browser estimates caption timing."""
@@ -8,14 +8,17 @@ import edge_tts
 
 VOICES = {"ta-IN-ValluvarNeural", "ta-IN-PallaviNeural"}
 FISH_MODEL = os.environ.get("FISH_MODEL", "s2.1-pro-free")
+FISH_SPEED = not FISH_MODEL.endswith("-free")  # free models reject prosody.speed with a 400
 
 
 def fish_tts(text, reference_id, rate_pct):
     key = os.environ.get("FISH_API_KEY", "").strip()
     if not key:
         raise ValueError("Fish Audio is not set up: add FISH_API_KEY in Vercel environment variables")
-    body = json.dumps({"text": text, "reference_id": reference_id, "format": "mp3", "normalize": True,
-                       "prosody": {"speed": round(1 + rate_pct / 100, 2)}}).encode()
+    payload = {"text": text, "reference_id": reference_id, "format": "mp3", "normalize": True}
+    if FISH_SPEED:
+        payload["prosody"] = {"speed": round(1 + rate_pct / 100, 2)}
+    body = json.dumps(payload).encode()
     req = urllib.request.Request("https://api.fish.audio/v1/tts", data=body, method="POST", headers={
         "Authorization": f"Bearer {key}", "Content-Type": "application/json", "model": FISH_MODEL})
     try:
@@ -73,17 +76,19 @@ class handler(BaseHTTPRequestHandler):
             rate_pct = max(-50, min(50, int(req.get("rate", 8))))
             if not text:
                 return self._send(400, {"error": "Script is empty"})
+            rate_applied = True
             if voice.startswith("fish:"):
                 ref = voice[5:]
                 if not re.fullmatch(r"[0-9a-f]{32}", ref):
                     return self._send(400, {"error": "Fish Audio voice ID must be 32 letters/numbers (0-9, a-f)"})
                 audio, subs = fish_tts(text, ref, rate_pct), None
+                rate_applied = FISH_SPEED
             else:
                 voice = voice if voice in VOICES else "ta-IN-ValluvarNeural"
                 audio, subs = asyncio.run(synth(text, voice, f"{rate_pct:+d}%"))
             if not audio:
                 return self._send(502, {"error": "Could not create the voice, please try again"})
-            self._send(200, {"audio": base64.b64encode(audio).decode(), "subs": subs})
+            self._send(200, {"audio": base64.b64encode(audio).decode(), "subs": subs, "rateApplied": rate_applied})
         except ValueError as e:
             self._send(400, {"error": str(e)})
         except Exception as e:
