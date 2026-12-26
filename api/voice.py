@@ -7,7 +7,7 @@ from http.server import BaseHTTPRequestHandler
 import edge_tts
 
 VOICES = {"ta-IN-ValluvarNeural", "ta-IN-PallaviNeural"}
-FISH_MODEL = os.environ.get("FISH_MODEL", "s2.1-pro-free")
+FISH_MODEL = os.environ.get("FISH_MODEL", "").strip() or "s2.1-pro-free"
 FISH_SPEED = not FISH_MODEL.endswith("-free")  # free models reject prosody.speed with a 400
 
 
